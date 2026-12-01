@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mais de um boleto</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./cook.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.chk{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;font-size:16px;font-weight:500}.chk input{width:22px;height:22px;accent-color:#E7720D;flex:none}.sm{font-size:14px}</style>
+</helmet>
+<div class="ph">
+<div class="ph-top"><a href="Leitura.dc.html" class="back"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Ler nota e boleto</a><div class="hd">Boletos da nota</div><div class="sub">NF 6.940 · Distribuidora Cerrado · R$ 3.870,00</div></div>
+  <div class="ph-main" style="gap:10px">
+    <div class="card li">
+      <div class="row" style="justify-content:space-between"><b class="hd" style="font-size:15px">Soma dos boletos</b><b class="mono">R$ 2.580,00 de R$ 3.870,00</b></div>
+      <div class="bar" role="img" aria-label="Dois terços da nota cobertos"><i style="width:67%"></i></div>
+      <div class="sm" style="color:var(--wn)">Falta ler R$ 1.290,00 para fechar com a nota.</div>
+    </div>
+    <div class="card li"><div class="row" style="justify-content:space-between"><b class="hd" style="font-size:15px">Boleto 1 de 3</b><span class="chip c-ok">Lido</span></div><div class="row sm" style="justify-content:space-between"><span>Vence 06/11/2026</span><b class="mono">R$ 1.290,00</b></div></div>
+    <div class="card li"><div class="row" style="justify-content:space-between"><b class="hd" style="font-size:15px">Boleto 2 de 3</b><span class="chip c-ok">Lido</span></div><div class="row sm" style="justify-content:space-between"><span>Vence 06/12/2026</span><b class="mono">R$ 1.290,00</b></div></div>
+    <div class="card li" style="border-color:#E5C16A;background:#FFFBEF"><div class="row" style="justify-content:space-between"><b class="hd" style="font-size:15px">Boleto 3 de 3</b><span class="chip c-wn">Falta ler</span></div><div class="row sm" style="justify-content:space-between"><span>Vence 06/01/2027</span><b class="mono">R$ 1.290,00</b></div></div>
+    <div class="card li" style="background:var(--in-bg);border-color:#BBD6EE">
+      <div class="sm" style="color:#0A3F73">Cada boleto vira uma parcela do título. O fiscal só recebe a nota quando a soma bate.</div>
+    </div>
+  </div>
+  <div class="ph-foot"><a href="Leitura.dc.html" class="btn btn-s">Voltar</a><a href="Leitura.dc.html" class="btn btn-p"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 8v8M11 8v8M15 8v8M19 8v8"></path></svg> Ler o boleto 3</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

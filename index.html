@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automação de entrada de notas fiscais · Protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Tsuria · Manual de Identidade Visual v1.0 (out/2026) */
+:root{
+  --azul:#0F7DC2; --marinho:#0E2133; --profundo:#1B3043; --aco:#6B7F92;
+  --nevoa:#DBE5EE; --gelo:#F3F7FA; --brisa:#E6F1F9;
+  --tit:"Bahnschrift","DIN Alternate","Inter",Arial,sans-serif;
+  --txt:"Inter",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--gelo);color:var(--profundo);font:400 15.5px/1.55 var(--txt)}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 32px 32px}
+header{display:grid;grid-template-columns:1fr;gap:6px;padding-bottom:28px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand svg{height:52px;width:auto;margin:13px 13px 13px 0;flex:none}
+.sair{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:9px;border:1.5px solid var(--nevoa);background:#fff;color:var(--marinho);font:600 14px var(--txt);text-decoration:none}
+.sair:hover{background:var(--brisa)}
+.is-file .sair{display:none}
+.kick{margin:0;font:500 12px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--aco)}
+h1{margin:0;font:600 40px/1.12 var(--tit);color:var(--marinho);letter-spacing:-.005em;max-width:22ch}
+.sub{margin:10px 0 0;font:400 20px/1.4 var(--tit);color:var(--profundo);max-width:60ch}
+.ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 0}
+.ctx div{background:#fff;border:1px solid var(--nevoa);border-radius:12px;padding:16px 18px}
+.ctx b{display:block;font:600 15px/1.3 var(--tit);color:var(--marinho);margin-bottom:4px}
+.ctx p{margin:0;font-size:14.5px}
+.sec{margin:40px 0 14px;font:500 12px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--aco)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--nevoa);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.card-top{padding:22px 24px 0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--marinho);color:#fff;font:600 14px var(--txt);margin-bottom:14px}
+.card h2{margin:0 0 4px;font:600 22px/1.2 var(--tit);color:var(--marinho)}
+.who{margin:0 0 14px;font-size:14px;color:var(--aco)}
+.card p.lead{margin:0 0 16px}
+.card h3{margin:16px 0 6px;font:500 11.5px/1.4 var(--txt);letter-spacing:.1em;text-transform:uppercase;color:var(--aco)}
+.card ol,.card ul{margin:0;padding-left:20px;font-size:14.5px}
+.card li{margin:3px 0}
+.scope{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
+.scope div{border-radius:10px;padding:10px 12px;font-size:14px}
+.scope .yes{background:var(--brisa)}
+.scope .no{background:var(--gelo);border:1px solid var(--nevoa)}
+.scope b{display:block;font:600 13px var(--txt);color:var(--marinho);margin-bottom:2px}
+.scope ul{padding-left:18px;font-size:14px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.fact{font:500 12.5px var(--txt);padding:3px 10px;border-radius:999px;background:var(--gelo);border:1px solid var(--nevoa);color:var(--profundo)}
+.card-foot{margin-top:auto;padding:20px 24px 24px}
+.open{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:48px;border:0;border-radius:10px;background:var(--azul);color:#fff;font:600 16px var(--txt);cursor:pointer;transition:background .18s}
+.open:hover{background:#0B6BA8}
+.open:focus-visible,.tb button:focus-visible,.tb a:focus-visible{outline:3px solid #7CC0EC;outline-offset:2px}
+.open svg{width:18px;height:18px}
+.req{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;background:#fff;border:1px solid var(--nevoa);border-left:4px solid var(--azul);border-radius:16px;padding:26px 28px}
+.req h2{margin:0 0 4px;font:600 22px/1.2 var(--tit);color:var(--marinho)}
+.req p.lead{margin:0 0 14px}
+.req h3{margin:16px 0 6px;font:500 11.5px/1.4 var(--txt);letter-spacing:.1em;text-transform:uppercase;color:var(--aco)}
+.req ul,.req ol{margin:0;padding-left:20px;font-size:14.5px}.req li{margin:4px 0}
+.req .side{display:flex;flex-direction:column;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border-radius:12px;padding:12px 14px;border:1px solid var(--nevoa);background:var(--gelo)}
+.stat b{display:block;font:600 28px/1 var(--tit);color:var(--marinho);margin-bottom:4px}
+.stat span{font-size:13px;color:var(--aco)}
+.stat.blk{background:var(--marinho);border-color:var(--marinho)}.stat.blk b,.stat.blk span{color:#fff}
+.stat.imp{background:var(--brisa);border-color:#BFDBEF}
+.box{border-radius:12px;padding:14px 16px;background:var(--gelo);border:1px solid var(--nevoa);font-size:14.5px}
+.box b{color:var(--marinho)}
+.req .open{margin-top:auto}
+.note{margin:22px 0 0;font-size:13.5px;color:var(--aco)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:14px;border-top:1px solid var(--nevoa);font:500 11.5px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--aco)}
+
+/* modal tela cheia */
+dialog{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--gelo);display:none;flex-direction:column}
+dialog[open]{display:flex}
+dialog::backdrop{background:rgba(14,33,51,.55)}
+.tb{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--nevoa);min-height:60px}
+.tb .back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:9px;border:1.5px solid var(--nevoa);background:#fff;color:var(--marinho);font:600 14.5px var(--txt);cursor:pointer}
+.tb .back:hover{background:var(--gelo)}
+.tb .ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;padding-left:6px}
+.tb .ttl b{font:600 17px var(--tit);color:var(--marinho);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .ttl span{font-size:13px;color:var(--aco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .act{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:9px;border:0;background:transparent;color:var(--azul);font:600 14px var(--txt);cursor:pointer;text-decoration:none}
+.tb .act:hover{background:var(--brisa)}
+.tb .x{width:40px;height:40px;border-radius:9px;border:0;background:var(--marinho);color:#fff;font:600 20px/1 var(--txt);cursor:pointer}
+.tb svg{width:16px;height:16px}
+.stage{flex:1;min-height:0;position:relative;overflow:hidden}
+.stage iframe{border:0;display:block;background:#fff}
+/* app: aparelho centralizado e redimensionado para caber na altura */
+.stage.phone{display:flex;align-items:center;justify-content:center;background:var(--gelo)}
+.device{width:414px;height:868px;padding:12px;border-radius:44px;background:var(--marinho);box-shadow:0 24px 64px rgba(14,33,51,.25);transform-origin:center center;flex:none}
+.device iframe{width:390px;height:844px;border-radius:32px}
+/* web e fluxo: ocupam a tela; a web reduz se a janela for menor que 1280 px */
+.stage.full iframe{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0}
+@media (max-width:980px){.cards,.ctx,.req{grid-template-columns:1fr}h1{font-size:32px}.tb .act span{display:none}}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .18s,box-shadow .18s}.card:hover{border-color:#BFDBEF;box-shadow:0 12px 32px rgba(14,33,51,.08)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><svg role="img" aria-label="Tsuria" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 256">
+  <title>Tsuria</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="Símbolo___3_cores" data-name="Símbolo • 3 cores">
+      <path id="Corpo_e_asa___azul_escuro" data-name="Corpo e asa • azul escuro" d="M4 41 C11.326 42.919 27.687 53.012 35.162 57.071 C52.876 66.687 71.123 76.091 88.948 85.49 C100.744 91.71 112.449 97.744 124.181 104.081 C127.841 106.057 131.963 107.236 135.259 109.877 C138.968 112.848 148.572 126.683 152.305 131.44 C157.833 138.483 150.214 141.957 155.771 148.322 C160.642 153.901 162.983 149.903 167.101 151.847 C168.61 152.56 182.964 170.302 183.348 172.098 C183.86 174.489 178.693 184.121 176.827 185.38 C174.877 186.697 171.333 186.594 170.03 188.625 C167.346 192.806 170.673 198.217 175.542 197.508 C181.064 196.704 179.362 191.42 180.446 187.789 C181.721 183.515 189.55 176.418 189.473 172.478 C189.391 168.21 174.472 154.017 172.062 149.051 C170.411 145.649 172.95 139.96 170.689 137.237 C167.71 133.647 164.212 133.643 159.935 133.435 L147.027 116.107 L218.998 154.999 L219 154.002 L220 154.002 C218.685 158.717 209.617 166.559 206.123 170.299 C189.004 188.626 176.511 203.687 155.07 218 C154.586 207.768 151.505 179.366 153.839 171.322 L175 171.322 L174.984 169.998 C159.184 168.023 141.527 163.37 125.77 160.024 C121.82 159.185 112.27 157.994 109.201 156.391 C104.039 153.697 99.845 146.546 95.953 142.376 C79.297 124.532 63.052 106.506 46.799 88.328 C36.831 77.178 26.563 66.35 16.614 55.138 C12.535 50.541 7.358 46.358 4 41 Z" fill="#0e2133"/>
+      <path id="Bico___azul_escuro" data-name="Bico • azul escuro" d="M244.096 87.012 L293.975 98.997 L294 100.488 L239.911 100.488 Z" fill="#0e2133"/>
+      <path id="Asa_superior___azul" data-name="Asa superior • azul" d="M99 4 L101 4 L199.036 137.518 C191.425 133.713 116.32 92.882 115.646 91.814 C114.054 89.29 108.235 53.709 107.181 47.803 C105.27 37.102 102.574 12.846 99 4 Z" fill="#028afd"/>
+      <path id="Detalhe_circular___azul" data-name="Detalhe circular • azul" d="M157.413 142.5 C157.413 139.414 159.914 136.913 163 136.913 C166.086 136.913 168.587 139.414 168.587 142.5 C168.587 145.586 166.086 148.087 163 148.087 C159.914 148.087 157.413 145.586 157.413 142.5 Z" fill="#028afd"/>
+      <path id="Pescoço___azul_médio" data-name="Pescoço • azul médio" d="M218 154 C216.423 148.339 202.755 136.528 201.766 132.384 C200.764 128.189 229.064 99.885 230.988 93.049 L241.988 88.075 L221 154 Z" fill="#1b3043"/>
+      <path id="Cauda___azul_médio" data-name="Cauda • azul médio" d="M153 174.215 C153.638 187.707 155.902 206.112 155 218.999 L111 252 Z" fill="#1b3043"/>
+    </g>
+  </g>
+</svg><p class="kick">Projeto Automação Totvs · Cook Brasil</p><a class="sair" href="/api/sair">Sair</a></div>
+    <h1>Automação de entrada de notas fiscais</h1>
+    <p class="sub">Protótipo navegável do aplicativo da unidade, da aplicação web do fiscal e do fluxo do processo, com o levantamento técnico que vamos validar com a TOTVS.</p>
+    <div class="ctx">
+      <div><b>Como é hoje</b><p>A NF-e chega por e-mail, é separada por filial à mão e lançada no Contas a Pagar do TOTVS RM: 100 a 150 notas por dia, cerca de 2 minutos cada.</p></div>
+      <div><b>A ideia</b><p>Quem recebe a carga lê a nota e o boleto pelo celular. O sistema valida e sugere os campos fiscais. O fiscal só confere e aprova.</p></div>
+      <div><b>O resultado</b><p>A integração grava no RM e confere o que foi gravado. Só nota conferida vai para a lista de pagamento.</p></div>
+    </div>
+  </header>
+
+  <p class="sec">O que está neste projeto</p>
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-top">
+        <span class="num">1</span>
+        <h2>Aplicativo da unidade</h2>
+        <p class="who">Android · para quem recebe a carga na unidade</p>
+        <p class="lead">Captura a nota e o boleto <b>no momento da entrega</b>, já validados. Substitui a etapa de digitalizar e mandar por e-mail.</p>
+        <h3>Como funciona</h3>
+        <ol>
+          <li>O agente entra e escolhe a unidade, que define o centro de custo.</li>
+          <li>Vê as notas esperadas, emitidas contra a unidade.</li>
+          <li>Confere a carga e aceita, recusa parte ou recusa tudo.</li>
+          <li>Lê a chave da NF-e e o boleto, com fotos.</li>
+          <li>Confere o resumo e envia ao fiscal.</li>
+        </ol>
+        <h3>Escopo</h3>
+        <div class="scope">
+          <div class="yes"><b>Faz</b><ul><li>Valida chave e boleto e trata mais de um boleto por nota</li><li>Bloqueia nota de outra unidade</li><li>Funciona sem internet e envia depois</li><li>Mostra histórico e avisos do fiscal</li></ul></div>
+          <div class="no"><b>Não faz</b><ul><li>Não lança no RM</li><li>Não escolhe CFOP/CST nem aprova</li><li>Não corrige exceção: só refaz a leitura quando o fiscal pede</li></ul></div>
+        </div>
+        <div class="facts"><span class="fact">15 telas</span><span class="fact">começa em Entrar</span></div>
+      </div>
+      <div class="card-foot"><button class="open" type="button" data-open="app">Abrir o protótipo do app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="num">2</span>
+        <h2>Aplicação web do fiscal</h2>
+        <p class="who">Navegador · equipe de lançamento, gestor financeiro e quem paga</p>
+        <p class="lead">Tira do fiscal o trabalho de digitar e deixa <b>só a decisão</b>: conferir, tratar as exceções e aprovar.</p>
+        <h3>Como funciona</h3>
+        <ol>
+          <li>As notas enviadas pelas unidades entram numa fila única, por ordem de chegada.</li>
+          <li>Na conferência, a IA sugere só CFOP e CST; os demais campos seguem regra fixa.</li>
+          <li>Exceções têm destino próprio: recusa parcial, valor diverge, item novo.</li>
+          <li>Depois de aprovada, a nota é gravada no RM e conferida por parcela.</li>
+          <li>Só nota conferida entra na lista por vencimento, para pagar.</li>
+        </ol>
+        <h3>Escopo</h3>
+        <div class="scope">
+          <div class="yes"><b>Faz</b><ul><li>Fila, conferência e aprovação (lote na fase 2)</li><li>Regras aprendidas que o fiscal vê e desativa</li><li>Conferência aplicação × RM</li><li>Histórico, dashboard e relatórios</li></ul></div>
+          <div class="no"><b>Não faz</b><ul><li>Não captura a nota: isso é do app</li><li>Não paga: a lista só organiza o que pagar</li><li>Não define meta de ganho (tempo e acerto “a medir”)</li></ul></div>
+        </div>
+        <div class="facts"><span class="fact">15 telas</span><span class="fact">começa no Dashboard</span></div>
+      </div>
+      <div class="card-foot"><button class="open" type="button" data-open="web">Abrir o protótipo web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="num">3</span>
+        <h2>Fluxo da automação</h2>
+        <p class="who">Diagrama do processo · revisão 3</p>
+        <p class="lead">O caminho de uma nota no cenário automatizado, <b>da emissão pelo fornecedor até o pagamento</b>, mostrando quem faz cada etapa.</p>
+        <h3>O que o diagrama mostra</h3>
+        <ul>
+          <li><b>7 raias</b>, uma por participante: Fornecedor, Unidade (app), Sistema, Fiscal · fila de exceções, Fiscal (web), TOTVS RM e Financeiro e pagamento.</li>
+          <li><b>32 etapas</b>, com o caminho principal e as saídas de exceção: recusa, valor divergente, item novo, nota de outra unidade, sem internet.</li>
+          <li>Etapas marcadas como <b>a validar</b>, que dependem da TOTVS, da TI ou do fiscal.</li>
+          <li>Cartões de apoio: o que mudou, o que falta validar, regras vigentes e as opções da recusa parcial.</li>
+        </ul>
+        <h3>Como ler</h3>
+        <p style="margin:0;font-size:14.5px">Siga da esquerda para a direita e de cima para baixo. Use os controles do próprio diagrama para aproximar, mover e trocar o tema.</p>
+        <div class="facts"><span class="fact">7 raias</span><span class="fact">32 etapas</span></div>
+      </div>
+      <div class="card-foot"><button class="open" type="button" data-open="fluxo">Abrir o fluxograma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button></div>
+    </article>
+  </div>
+
+  <p class="sec">Antes de construir: o que validar com a TOTVS</p>
+  <article class="req">
+    <div>
+      <span class="num">4</span>
+      <h2>Levantamento de requisitos técnicos · TOTVS RM</h2>
+      <p class="who">Documento para a TOTVS e o parceiro do RM · revisão de 05/11/2026</p>
+      <p class="lead">O protótipo mostra <b>o que queremos</b>. O levantamento confirma <b>o que o RM permite</b>. Antes de desenvolver, a TOTVS precisa dizer o que o RM aceita por API, para sabermos o que é possível, o que muda e o que precisa de plano B.</p>
+      <h3>Por que essa confirmação importa</h3>
+      <ul>
+        <li><b>Todo o desenho depende do RM:</b> a integração precisa criar por API o movimento e o título, com uma parcela por boleto, e ler de volta o que foi gravado. Se o RM não aceitar, a gravação muda, por exemplo com o fiscal concluindo o lançamento no próprio RM.</li>
+        <li><b>Decide a tecnologia, o prazo e o custo:</b> qual interface usar, se há ambiente de homologação, licença para a integração e horas do parceiro.</li>
+        <li><b>Evita retrabalho e risco:</b> duplicidade, cálculo de impostos, competência na virada do mês e cancelamento de nota precisam de resposta antes de irem para produção.</li>
+      </ul>
+      <h3>O que o documento traz</h3>
+      <ul>
+        <li>76 perguntas em 10 temas: ambiente, acesso, integração por API, cadastros, regras fiscais, XML, histórico, financeiro, requisitos não funcionais e responsáveis.</li>
+        <li>Para cada pergunta, o motivo e a prioridade, além de quem responde cada tema na reunião técnica.</li>
+        <li>O fluxo da nota, com os três momentos em que o RM é chamado: ler, gravar e devolver.</li>
+      </ul>
+    </div>
+    <div class="side">
+      <div class="stats">
+        <div class="stat blk"><b>21</b><span>bloqueantes: sem resposta, o desenho não se sustenta</span></div>
+        <div class="stat imp"><b>44</b><span>importantes: mudam escopo, prazo ou custo</span></div>
+        <div class="stat"><b>11</b><span>desejáveis: não impedem o início</span></div>
+      </div>
+      <div class="box"><b>Próximo passo.</b> Reunião técnica com a TOTVS, começando pelos bloqueantes (3.1 a 3.6, 3.9, 4.1, 4.3, 5.6, 6.1 a 6.3, 7.1 e 8.1). Depois, gravar por API em homologação uma nota real, a NF 9.675, e comparar com o lançamento manual.</div>
+      <div class="box">Só então fechamos o escopo da primeira versão e o cronograma.</div>
+      <button class="open" type="button" data-open="totvs">Abrir o levantamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button>
+    </div>
+  </article>
+
+  <p class="note">Dados de exemplo nas telas, exceto a NF 9.675 (Pão Mineiro), nota real do levantamento. As telas seguem a identidade visual da Cook Brasil.</p>
+
+  <footer><span>Tsuria · Automação de entrada de NFs</span><span>Protótipo · dezembro de 2026</span></footer>
+</div>
+
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="tb">
+    <button class="back" type="button" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Início</button>
+    <div class="ttl"><b id="v-title"></b><span id="v-sub"></span></div>
+    <button class="act" type="button" id="v-restart" title="Voltar à primeira tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span id="v-restart-l">Primeira tela</span></button>
+    <a class="act" id="v-newtab" target="_blank" rel="noopener" title="Abrir em nova aba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg><span>Nova aba</span></a>
+    <button class="x" type="button" data-close aria-label="Fechar e voltar ao início">×</button>
+  </div>
+  <div class="stage" id="v-stage"></div>
+</dialog>
+
+<script>
+(function(){
+  if (location.protocol === 'file:') document.documentElement.classList.add('is-file');
+  var VIEWS = {
+    app:  {title:'Aplicativo da unidade', sub:'Protótipo Android · toque nos botões para navegar entre as telas', src:'app-filial/Login.dc.html', mode:'phone'},
+    web:  {title:'Aplicação web do fiscal', sub:'Protótipo web · use o menu lateral e os botões para navegar', src:'webapp-administrativo/WebDashboard.dc.html', mode:'web'},
+    totvs:{title:'Levantamento de requisitos técnicos · TOTVS RM', sub:'Revisão de 05/11/2026 · 76 perguntas, 21 bloqueantes', src:'levantamento-totvs/'+encodeURIComponent('Levantamento de requisitos técnicos — TOTVS RM (Automação de Contas a Pagar).html'), mode:'full', restart:'Voltar ao topo'},
+    fluxo:{title:'Fluxo da automação', sub:'Entrada de notas fiscais · cenário automatizado, revisão 3', src:'fluxograma/Processo_Entrada_NFs_otimizado_3.html?theme=light', mode:'full'}
+  };
+  var dlg=document.getElementById('viewer'), stage=document.getElementById('v-stage');
+  var cur=null, frame=null, opener=null;
+
+  function fit(){
+    if(!cur||!frame) return;
+    var W=stage.clientWidth, H=stage.clientHeight;
+    if(cur.mode==='phone'){
+      var dev=stage.querySelector('.device');
+      var s=Math.min(1,(H-32)/868,(W-32)/414);
+      dev.style.transform='scale('+s+')';
+    } else if(cur.mode==='web'){
+      var s=Math.min(1,W/1280);
+      frame.style.width=(W/s)+'px'; frame.style.height=(H/s)+'px';
+      frame.style.transform=s<1?'scale('+s+')':'none';
+    }
+  }
+  function open(key, btn){
+    cur=VIEWS[key]; opener=btn;
+    document.getElementById('v-title').textContent=cur.title;
+    document.getElementById('v-sub').textContent=cur.sub;
+    document.getElementById('v-newtab').href=cur.src;
+    document.getElementById('v-restart-l').textContent=cur.restart||'Primeira tela';
+    stage.className='stage '+(cur.mode==='phone'?'phone':'full');
+    frame=document.createElement('iframe');
+    frame.title=cur.title; frame.src=cur.src;
+    if(cur.mode==='phone'){var d=document.createElement('div');d.className='device';d.appendChild(frame);stage.replaceChildren(d);}
+    else stage.replaceChildren(frame);
+    dlg.showModal(); document.body.style.overflow='hidden';
+    fit();
+  }
+  function close(){ if(dlg.open) dlg.close(); }
+  dlg.addEventListener('close',function(){
+    stage.replaceChildren(); frame=null; cur=null; document.body.style.overflow='';
+    if(opener) opener.focus();
+  });
+  document.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ open(b.dataset.open,b); }); });
+  dlg.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',close); });
+  document.getElementById('v-restart').addEventListener('click',function(){ if(frame&&cur){ frame.src=cur.src; } });
+  window.addEventListener('resize',fit);
+})();
+</script>
+</body>
+</html>

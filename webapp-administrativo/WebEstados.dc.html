@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estados da nota</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./cook.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.g2{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.g2>*{flex:1 1 360px;min-width:0}.pad{padding:16px 18px}.ph-img{border-radius:8px;background:repeating-linear-gradient(135deg,#E4DFE6 0 10px,#ECE8EF 10px 20px);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13.5px;font-weight:600;text-align:center;padding:8px}.sel{border-radius:8px;border:1.5px solid #CFC8D3;background:#fff;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font-size:14.5px}.lk{color:var(--in);font-weight:600;text-decoration:underline}.tbl a.btn{min-height:34px}</style>
+</helmet>
+<div class="wb">
+  <aside class="wb-side">
+    <div class="brand"><b>Cook Brasil</b><span>Fiscal · Entrada de NFs</span></div>
+    <nav style="display:flex;flex-direction:column;gap:4px" aria-label="Principal"><a href="WebDashboard.dc.html" class="nv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg> Dashboard</a><a href="WebFila.dc.html" class="nv on" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg> Fila de lançamentos<span class="n">9</span></a><a href="WebEsperadas.dc.html" class="nv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"></path></svg> Notas esperadas<span class="n">2</span></a><a href="WebLote.dc.html" class="nv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"></path><path d="m22 10-7.5 7.5L13 16"></path></svg> Aprovação em lote<span class="n">fase 2</span></a><a href="WebHistorico.dc.html" class="nv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> Histórico</a><a href="WebRM.dc.html" class="nv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 23l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Conferência RM<span class="n">1</span></a><a href="WebPagamento.dc.html" class="nv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg> Lista por vencimento</a><a href="WebRegras.dc.html" class="nv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path></svg> Regras aprendidas</a><a href="WebRelatorios.dc.html" class="nv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h8"></path></svg> Relatórios</a><a href="WebPerfis.dc.html" class="nv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg> Perfis e acessos</a></nav>
+    <div style="margin-top:auto;padding:10px 12px;font-size:13px;color:#D8CDE3">Logado como<br><b style="color:#fff">Fiscal 1</b><br>perfil Fiscal · equipe de lançamento</div>
+  </aside>
+  <main class="wb-main">
+    <div class="wb-head"><div><a href="WebFila.dc.html" class="lk" style="font-size:14px">← Fila de lançamentos</a>
+      <h1 style="margin-top:4px">Estados da nota · app × web</h1><div class="mut">Para o agente da unidade e o fiscal falarem da mesma nota com as mesmas palavras</div></div>
+      <span class="chip c-or">proposta</span></div>
+    <div class="card box"><table class="tbl"><thead><tr><th>Na web (fiscal)</th><th>O que significa</th><th>No app (agente)</th><th>Quem age</th><th>Sai para</th></tr></thead><tbody>
+      <tr><td><span class="chip c-in">Novo</span></td><td>Chegou e passou nas validações</td><td><span class="chip c-in">Em análise</span></td><td>Fiscal</td><td>Lançado e conferido, ou uma exceção</td></tr>
+      <tr><td><span class="chip c-or">Aguardando unidade</span></td><td>O fiscal pediu nova leitura do boleto</td><td><span class="chip c-wn">Refazer leitura</span><br><span class="note">aviso: ação necessária</span></td><td>Agente da unidade</td><td>Novo</td></tr>
+      <tr><td><span class="chip c-wn">Tipo a definir</span></td><td>Frete, energia ou uso e consumo, sem tipo no RM</td><td><span class="chip c-in">Em análise</span><br><span class="note">fiscal tratando</span></td><td>Fiscal</td><td>Novo, quando existir tipo e regra</td></tr>
+      <tr><td><span class="chip c-wn">Valor diverge</span></td><td>Nota e boleto com valores diferentes</td><td><span class="chip c-in">Em análise</span><br><span class="note">fornecedor avisado</span></td><td>Fiscal</td><td>Aguardando fornecedor</td></tr>
+      <tr><td><span class="chip c-wn">Item novo</span></td><td>Item da nota sem vínculo de produto</td><td><span class="chip c-in">Em análise</span><br><span class="note">fiscal tratando</span></td><td>Fiscal</td><td>Novo, depois do vínculo ou do cadastro</td></tr>
+      <tr><td><span class="chip c-wn">Recusa parcial</span></td><td>Parte da carga recusada; falta decidir nota e boleto</td><td><span class="chip c-wn">Recusa parcial</span></td><td>Fiscal</td><td>Novo, depois da decisão</td></tr>
+      <tr><td><span class="chip c-ok">Lançado e conferido</span></td><td>Título no RM e igual ao aprovado</td><td><span class="chip c-ok">Lançado no RM</span></td><td>—</td><td>Pronta para pagar</td></tr>
+      <tr><td><span class="chip c-bd">Diverge no RM</span></td><td>O RM gravou algo diferente do aprovado</td><td><span class="chip c-ok">Lançado no RM</span></td><td>Fiscal</td><td>Lançado e conferido, ou volta à fila</td></tr>
+      <tr><td><span class="chip c-ok">Pronta para pagar</span></td><td>Conferida com o RM; aparece na lista por vencimento</td><td><span class="chip c-ok">Lançado no RM</span></td><td>Pagamento</td><td>Paga</td></tr>
+      <tr><td><span class="chip c-gr">Paga</span></td><td>Marcada como paga por quem pagou</td><td><span class="chip c-gr">Paga</span></td><td>—</td><td>Fim</td></tr>
+      <tr><td><span class="chip c-gr">Recusada</span></td><td>Carga recusada por inteiro; nada é lançado</td><td><span class="chip c-bd">Carga recusada</span></td><td>—</td><td>Fim</td></tr>
+      <tr><td><span class="chip c-gr">Cancelada pelo fornecedor</span></td><td>Fornecedor cancelou a nota</td><td><span class="chip c-gr">Nota cancelada</span></td><td>—</td><td>Fim</td></tr></tbody></table></div>
+    <div class="g2">
+      <div class="card pad" style="display:flex;flex-direction:column;gap:6px"><b class="hd" style="font-size:15px">Regra para o app</b><div style="font-size:14.5px">O agente vê sempre uma palavra simples e, quando o fiscal está tratando, uma segunda linha pequena dizendo quem está com a nota. Só "Refazer leitura" pede ação dele.</div></div>
+      <div class="card pad" style="display:flex;flex-direction:column;gap:6px"><b class="hd" style="font-size:15px">Regra para a web</b><div style="font-size:14.5px">Cada estado tem um dono (a coluna Quem age). Nota parada num estado de espera precisa de prazo e de alerta, ainda a definir com o fiscal.</div></div>
+    </div>
+    <p class="note" style="margin:0">Proposta. Os estados "Aguardando fornecedor" e "Aguardando cadastro" ainda não têm aba própria na fila, e "Paga" depende da tela Lista por vencimento. As palavras do app e da web precisam ser validadas com o fiscal e com a unidade.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

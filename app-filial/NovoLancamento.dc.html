@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conferir a carga</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./cook.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.chk{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;font-size:16px;font-weight:500}.chk input{width:22px;height:22px;accent-color:#E7720D;flex:none}.sm{font-size:14px}</style>
+</helmet>
+<div class="ph">
+<div class="ph-top"><a href="Esperadas.dc.html" class="back"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Notas esperadas</a><div class="hd">Receber entrega</div><div class="sub">Passo 1 de 4 · Conferir a carga</div></div>
+  <div class="ph-main" style="gap:10px">
+    <div class="row" style="gap:6px" aria-hidden="true"><span class="dot dot-on">1</span><span style="flex:1;height:3px;background:#E4DFE6"></span><span class="dot dot-off">2</span><span style="flex:1;height:3px;background:#E4DFE6"></span><span class="dot dot-off">3</span><span style="flex:1;height:3px;background:#E4DFE6"></span><span class="dot dot-off">4</span></div>
+    <div class="card" style="padding:10px 14px">
+      <div class="row" style="justify-content:space-between"><b class="hd" style="font-size:15px">Pão Mineiro · 2 notas</b><span class="chip c-gr">R$ 721,50</span></div>
+      <div class="mut sm">NF 9.675 e NF 9.676 · na mesma entrega</div>
+      <div class="row sm" style="margin-top:6px;gap:6px"><svg class="ic" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Hospital Regional da Asa Norte <a href="EscolherUnidade.dc.html" class="lk" style="margin-left:auto;color:var(--in);font-weight:600;text-decoration:underline">trocar</a></div>
+    </div>
+    <div class="lbl">Tipo de lançamento</div>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn" style="min-height:48px;padding:4px 12px;flex-direction:column;gap:0;font-size:14.5px;background:var(--pl);color:#fff;border-color:var(--pl)">Mercadoria · 1.2.02</button><button type="button" class="btn" style="min-height:48px;padding:4px 12px;flex-direction:column;gap:0;font-size:14.5px;background:#fff;color:var(--ink);border-color:#CFC8D3">Frete<span style="display:block;font-size:11.5px;font-weight:600;color:var(--wn)">tipo a definir</span></button><button type="button" class="btn" style="min-height:48px;padding:4px 12px;flex-direction:column;gap:0;font-size:14.5px;background:#fff;color:var(--ink);border-color:#CFC8D3">Energia<span style="display:block;font-size:11.5px;font-weight:600;color:var(--wn)">tipo a definir</span></button><button type="button" class="btn" style="min-height:48px;padding:4px 12px;flex-direction:column;gap:0;font-size:14.5px;background:#fff;color:var(--ink);border-color:#CFC8D3">Uso e consumo<span style="display:block;font-size:11.5px;font-weight:600;color:var(--wn)">tipo a definir</span></button></div>
+    <div class="lbl" style="margin-top:2px">A carga está conforme?</div>
+    <div class="card" style="overflow:hidden">
+      <label class="chk" style="min-height:50px;padding:8px 14px"><input type="checkbox" checked=""> Validade dos produtos em dia</label>
+      <label class="chk" style="min-height:50px;padding:8px 14px;border-top:1px solid #F0ECF2"><input type="checkbox" checked=""> Embalagens sem avaria</label>
+      <label class="chk" style="min-height:50px;padding:8px 14px;border-top:1px solid #F0ECF2"><input type="checkbox" checked=""> Temperatura adequada (perecíveis)</label>
+      <label class="chk" style="min-height:50px;padding:8px 14px;border-top:1px solid #F0ECF2"><input type="checkbox" checked=""> Quantidade confere com a nota</label>
+    </div>
+    <a href="RecusaParcial.dc.html" class="btn btn-s btn-sm" style="align-self:flex-start;min-height:44px">Só parte da carga com problema? Recusar parte</a>
+  </div>
+  <div class="ph-foot">
+    <a href="Recusa.dc.html" class="btn btn-s" style="color:var(--bd);border-color:#E8B4AF">Recusar tudo</a>
+    <a href="Leitura.dc.html" class="btn btn-p">Aceitar e ler o boleto</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

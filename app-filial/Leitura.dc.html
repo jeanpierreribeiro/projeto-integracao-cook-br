@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ler nota e boleto</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./cook.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.chk{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;font-size:16px;font-weight:500}.chk input{width:22px;height:22px;accent-color:#E7720D;flex:none}.sm{font-size:14px}</style>
+</helmet>
+<div class="ph">
+<div class="ph-top"><a href="NovoLancamento.dc.html" class="back"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Voltar</a><div class="hd">Ler nota e boleto</div><div class="sub">Passos 2 e 3 de 4 · Nota, boleto e fotos</div></div>
+  <div class="ph-main" style="gap:10px">
+    <div class="row" style="justify-content:space-between"><span class="chip c-in">Nota 1 de 2 desta entrega</span><span class="note">próxima: NF 9.676</span></div>
+    <div style="position:relative;height:150px;border-radius:12px;background:#1B1620;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none">
+      <div style="width:290px;height:80px;border:2px dashed #E7720D;border-radius:8px;display:flex;align-items:center;justify-content:center">
+        <div style="width:240px;height:44px;background:repeating-linear-gradient(90deg,#F4EFF6 0 2px,transparent 2px 5px,#F4EFF6 5px 6px,transparent 6px 9px,#F4EFF6 9px 12px,transparent 12px 14px)"></div>
+      </div>
+      <div style="position:absolute;left:30px;right:30px;top:75px;height:2px;background:#FF5A4D"></div>
+      <span class="chip c-ok" style="position:absolute;left:12px;top:12px">Boleto lido</span>
+      <span style="position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#E7DFEC;font-size:13px">Aponte para o código de barras do boleto</span>
+    </div>
+    <div class="card li" style="border-color:#B9DEC9">
+      <div class="row" style="justify-content:space-between"><b class="hd" style="font-size:15px">NF-e 9.675</b><span class="chip c-ok">Chave válida</span></div>
+      <div class="sm">Veio da lista de notas esperadas, sem precisar ler.</div>
+      <div class="mut sm">Pão Mineiro · emitida em 27/10/2026</div>
+      <div class="row sm" style="justify-content:space-between;gap:8px"><span>Destinatário: Hospital Regional da Asa Norte</span><span class="chip c-ok">Confere com a unidade</span></div>
+      <a href="CnpjOutraUnidade.dc.html" class="sm" style="color:var(--in);font-weight:600;text-decoration:underline">E se a nota for de outra unidade?</a>
+    </div>
+    <div class="card li" style="border-color:#B9DEC9">
+      <div class="row" style="justify-content:space-between"><b class="hd" style="font-size:15px">Boleto 1 de 1</b><span class="chip c-ok">Bate com a nota</span></div>
+      <div class="sm">Linha digitável lida · R$ 507,00 · vence 03/11/2026</div>
+      <a href="Parcelas.dc.html" class="sm" style="color:var(--in);font-weight:600;text-decoration:underline">A nota tem mais de um boleto? Adicionar boleto</a>
+    </div>
+    <div class="card li">
+      <div class="row" style="justify-content:space-between"><b class="hd" style="font-size:15px">Fotos de evidência</b><span class="chip c-in">2 fotos</span></div>
+      <div class="row" style="gap:10px"><div style="width:72px;height:72px;border-radius:8px;background:#ECE7EF;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600;color:var(--mut);padding:4px">DANFE com aceite</div><div style="width:72px;height:72px;border-radius:8px;background:#ECE7EF;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600;color:var(--mut);padding:4px">Boleto</div><div style="width:72px;height:72px;border-radius:8px;border:1.5px dashed #BDB4C4;display:flex;align-items:center;justify-content:center;color:var(--mut)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Adicionar foto"><path d="M12 5v14M5 12h14"></path></svg></div></div>
+      <div class="mut" style="font-size:13px">Fotografe a DANFE com data e nome escritos à mão. O app também registra seu usuário e o horário.</div>
+    </div>
+  </div>
+  <div class="ph-foot"><button class="btn btn-s" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg> Tirar foto</button><a href="Conferencia.dc.html" class="btn btn-p">Continuar</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

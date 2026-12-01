@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levantamento de requisitos técnicos — TOTVS RM (Automação de Contas a Pagar)</title><style>/* Tsuria · Manual de Identidade Visual v1.0 (out/2026) */
+:root{
+ --azul:#0F7DC2;      /* Azul Tsuria · destaque */
+ --marinho:#0E2133;   /* Azul Marinho · títulos e contraste */
+ --profundo:#1B3043;  /* Azul Profundo · texto corrido */
+ --texto:#0D2B4B;     /* Azul Texto */
+ --aco:#6B7F92;       /* Aço · texto secundário */
+ --nevoa:#DBE5EE;     /* Névoa · linhas e divisores */
+ --gelo:#F3F7FA;      /* Gelo · fundos suaves */
+ --brisa:#E6F1F9;     /* Brisa · fundos de destaque */
+ --tit:"Bahnschrift","DIN Alternate","Inter",Arial,sans-serif;
+ --txt:"Inter",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gelo);color:var(--profundo);font:400 15.5px/1.55 var(--txt)}
+main{max-width:1180px;margin:0 auto;padding:44px 40px 40px;background:#fff}
+header{border-bottom:1px solid var(--nevoa);padding-bottom:22px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:14px;margin:0 0 26px}
+.brand svg{height:56px;width:auto;flex:none;margin:14px 14px 14px 0} /* área de proteção = 25% da altura */
+.kick{margin:0;color:var(--aco);font:500 12px/1.4 var(--txt);text-transform:uppercase;letter-spacing:.12em}
+h1{font:600 38px/1.15 var(--tit);color:var(--marinho);margin:0 0 10px;letter-spacing:-.005em}
+.meta{margin:0 0 16px;color:var(--aco);font:400 17px/1.4 var(--tit)}
+.keyp{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px;color:var(--aco)}
+h2{font:600 24px/1.25 var(--tit);color:var(--marinho);margin:48px 0 10px;padding-top:6px;scroll-margin-top:16px}
+h2::before{content:"";display:block;width:32px;height:3px;background:var(--azul);margin-bottom:12px;border-radius:2px}
+p,li{max-width:75ch}
+strong,b{color:var(--marinho);font-weight:600}
+a{color:var(--azul)}
+.toc{background:var(--gelo);border:1px solid var(--nevoa);border-radius:10px;padding:16px 22px;margin:0 0 8px}
+.toc>b{font:500 12px/1.4 var(--txt);text-transform:uppercase;letter-spacing:.12em;color:var(--aco)}
+.toc ol{margin:8px 0 0;padding-left:24px;columns:2;column-gap:36px;font-size:15px}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--nevoa);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--nevoa)}
+th{background:var(--gelo);font:500 12px/1.4 var(--txt);text-transform:uppercase;letter-spacing:.08em;color:var(--aco)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--aco);width:1%}
+td:has(.pr){white-space:nowrap}
+.pr{display:inline-block;padding:2px 10px;border-radius:999px;font:600 12.5px/1.6 var(--txt);white-space:nowrap}
+.pr-b{background:var(--marinho);color:#fff}
+.pr-i{background:var(--brisa);color:#0A5E93;box-shadow:inset 0 0 0 1px #B9D8EE}
+.pr-d{background:var(--gelo);color:var(--aco);box-shadow:inset 0 0 0 1px var(--nevoa)}
+.tag{display:inline-block;padding:0 7px;border-radius:5px;font:600 11px/1.7 var(--txt);text-transform:uppercase;letter-spacing:.06em;margin-right:4px;vertical-align:1px}
+.tag-novo{background:var(--azul);color:#fff}.tag-atualizado{background:var(--brisa);color:#0A5E93}
+.flowsec{border:1px solid var(--nevoa);border-radius:14px;padding:4px 26px 22px;margin:30px 0;background:#fff}
+.flowsec h2{margin-top:20px}
+.lead{font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--aco);margin:6px 0 4px}
+.lg{display:inline-block;width:16px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg-rm{background:var(--brisa);border:2px solid var(--azul)}.lg-ok{background:#fff;border:2px solid #067647}.lg-bd{background:#fff;border:2px solid #B42318}
+.fig{margin:10px 0 0;overflow-x:auto}
+.flow{width:100%;height:auto;display:block;min-width:720px}
+.flow .lane{font:600 18px var(--tit);fill:var(--marinho);text-anchor:middle}
+.flow .lane.rm{fill:var(--azul)}
+.flow .t{font:600 16.5px var(--tit);fill:var(--marinho)}
+.flow .s{font:400 14px var(--txt);fill:var(--profundo)}
+.flow .num{font:600 14px var(--txt);fill:#fff;text-anchor:middle}
+.flow .rmt{font:600 11.5px var(--txt);fill:#fff;text-anchor:middle;letter-spacing:.06em;text-transform:uppercase}
+.flow .lbl{font:600 13px var(--txt);text-anchor:middle}
+.txt{margin-top:14px}.txt summary{cursor:pointer;font-weight:600;color:var(--marinho)}
+.steps{margin:10px 0 0;padding-left:26px}.steps li{margin:4px 0}
+.who{font-weight:600;color:var(--marinho)}.who.rmw{color:var(--azul)}
+.note{font-size:13.5px;color:var(--aco);border-left:3px solid var(--nevoa);padding-left:12px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;padding-top:14px;border-top:1px solid var(--nevoa);font:500 11.5px/1.4 var(--txt);text-transform:uppercase;letter-spacing:.12em;color:var(--aco)}
+@media (max-width:700px){main{padding:26px 18px}.toc ol{columns:1}h1{font-size:28px}}
+@media print{body{background:#fff}main{padding:0;max-width:none}.toc{display:none}.flowsec,.tw,tr{break-inside:avoid}.flow{min-width:0}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg role="img" aria-label="Tsuria" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 256">
+  <title>Tsuria</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="Símbolo___3_cores" data-name="Símbolo • 3 cores">
+      <path id="Corpo_e_asa___azul_escuro" data-name="Corpo e asa • azul escuro" d="M4 41 C11.326 42.919 27.687 53.012 35.162 57.071 C52.876 66.687 71.123 76.091 88.948 85.49 C100.744 91.71 112.449 97.744 124.181 104.081 C127.841 106.057 131.963 107.236 135.259 109.877 C138.968 112.848 148.572 126.683 152.305 131.44 C157.833 138.483 150.214 141.957 155.771 148.322 C160.642 153.901 162.983 149.903 167.101 151.847 C168.61 152.56 182.964 170.302 183.348 172.098 C183.86 174.489 178.693 184.121 176.827 185.38 C174.877 186.697 171.333 186.594 170.03 188.625 C167.346 192.806 170.673 198.217 175.542 197.508 C181.064 196.704 179.362 191.42 180.446 187.789 C181.721 183.515 189.55 176.418 189.473 172.478 C189.391 168.21 174.472 154.017 172.062 149.051 C170.411 145.649 172.95 139.96 170.689 137.237 C167.71 133.647 164.212 133.643 159.935 133.435 L147.027 116.107 L218.998 154.999 L219 154.002 L220 154.002 C218.685 158.717 209.617 166.559 206.123 170.299 C189.004 188.626 176.511 203.687 155.07 218 C154.586 207.768 151.505 179.366 153.839 171.322 L175 171.322 L174.984 169.998 C159.184 168.023 141.527 163.37 125.77 160.024 C121.82 159.185 112.27 157.994 109.201 156.391 C104.039 153.697 99.845 146.546 95.953 142.376 C79.297 124.532 63.052 106.506 46.799 88.328 C36.831 77.178 26.563 66.35 16.614 55.138 C12.535 50.541 7.358 46.358 4 41 Z" fill="#0e2133"/>
+      <path id="Bico___azul_escuro" data-name="Bico • azul escuro" d="M244.096 87.012 L293.975 98.997 L294 100.488 L239.911 100.488 Z" fill="#0e2133"/>
+      <path id="Asa_superior___azul" data-name="Asa superior • azul" d="M99 4 L101 4 L199.036 137.518 C191.425 133.713 116.32 92.882 115.646 91.814 C114.054 89.29 108.235 53.709 107.181 47.803 C105.27 37.102 102.574 12.846 99 4 Z" fill="#028afd"/>
+      <path id="Detalhe_circular___azul" data-name="Detalhe circular • azul" d="M157.413 142.5 C157.413 139.414 159.914 136.913 163 136.913 C166.086 136.913 168.587 139.414 168.587 142.5 C168.587 145.586 166.086 148.087 163 148.087 C159.914 148.087 157.413 145.586 157.413 142.5 Z" fill="#028afd"/>
+      <path id="Pescoço___azul_médio" data-name="Pescoço • azul médio" d="M218 154 C216.423 148.339 202.755 136.528 201.766 132.384 C200.764 128.189 229.064 99.885 230.988 93.049 L241.988 88.075 L221 154 Z" fill="#1b3043"/>
+      <path id="Cauda___azul_médio" data-name="Cauda • azul médio" d="M153 174.215 C153.638 187.707 155.902 206.112 155 218.999 L111 252 Z" fill="#1b3043"/>
+    </g>
+  </g>
+</svg>
+<p class="kick">Projeto Automação Totvs · Cook Brasil</p></div><h1>Levantamento de requisitos técnicos — TOTVS RM (Automação de Contas a Pagar)</h1>
+<p class="meta">Revisão de 05/11/2026 · Jean Pierre Ribeiro</p>
+<div class="keyp"><span class="pr pr-b">Bloqueante</span> sem a resposta o desenho não se sustenta <span class="pr pr-i">Importante</span> muda escopo, prazo ou custo <span class="pr pr-d">Desejável</span> melhora, mas não impede o início</div>
+</header>
+<nav class="toc" aria-label="Sumário"><b>Sumário</b><ol><li><a href="#contexto-e-objetivo">Contexto e objetivo</a></li><li><a href="#fluxo">Fluxo da nota</a></li><li><a href="#1-ambiente-e-verso-do-rm">1. Ambiente e versão do RM</a></li><li><a href="#2-acesso-segurana-e-ambiente-de-homologao">2. Acesso, segurança e ambiente de homologação</a></li><li><a href="#3-integrao-por-api-movimento-itens-impostos-e-financeiro">3. Integração por API: movimento, itens, impostos e financeiro</a></li><li><a href="#4-cadastros-e-dados-mestres">4. Cadastros e dados mestres</a></li><li><a href="#5-regras-fiscais-cfop-cst-e-clculo-de-impostos">5. Regras fiscais: CFOP/CST e cálculo de impostos</a></li><li><a href="#6-xml-documentos-eletrnicos-e-manifestao-do-destinatrio">6. XML, documentos eletrônicos e manifestação do destinatário</a></li><li><a href="#7-histrico-de-dados-para-a-base-de-conhecimento">7. Histórico de dados para a base de conhecimento</a></li><li><a href="#8-financeiro-pagamento-e-conferncia">8. Financeiro, pagamento e conferência</a></li><li><a href="#9-requisitos-no-funcionais-desempenho-limites-suporte-e-custo">9. Requisitos não funcionais: desempenho, limites, suporte e custo</a></li><li><a href="#10-responsveis-e-prximos-passos">10. Responsáveis e próximos passos</a></li></ol></nav>
+<h2 id="contexto-e-objetivo">Contexto e objetivo</h2>
+<p>Este documento lista o que precisamos confirmar com a TOTVS ou com o parceiro responsável pelo RM antes de construir a automação de entrada de notas fiscais e contas a pagar. A revisão de 05/11/2026 incorpora o fluxo Processo_Entrada_NFs_otimizado_3 e o protótipo rev3 (app com 15 telas e web do fiscal com 15 telas); as linhas marcadas com Novo ou Atualizado são as que mudaram.</p>
+<p>O desenho atual, conforme o fluxo otimizado rev. 3, tem quatro blocos:</p>
+<ol>
+<li>App Android na unidade: o agente escolhe a unidade (que define o centro de custo), vê as notas esperadas, confere a carga e registra aceite, recusa parcial (quantidade, motivo e fotos) ou recusa total, lendo a chave e o boleto por nota e por boleto. Funciona sem internet e bloqueia nota de outra unidade.</li>
+<li>Camada do sistema: recebe o lançamento, busca o XML (plataforma de assinatura ou TSS) e valida duplicidade, nota × boleto × XML, soma dos boletos, CNPJ × unidade, fornecedor e vínculo de produto. As exceções vão para uma fila do fiscal, com um destino para cada caso.</li>
+<li>Aplicação web do fiscal: fila única para dois lançadores. A IA sugere só CFOP/CST; centro de custo, classificação (3.01.013), forma de pagamento (Boleto), local de estoque (001) e competência seguem regras fixas. O fiscal confere e aprova, e na fase 2 aprova em lote.</li>
+<li>Integração com o RM por API: cria o movimento com uma parcela por boleto e confere aplicação × RM por parcela. Só nota conferida entra na lista por vencimento para pagamento, e a nota paga fecha o ciclo. Os acertos e erros dessa conferência alimentam as regras aprendidas.</li>
+</ol>
+<section class="flowsec" id="fluxo">
+<h2>Fluxo da nota: o RM é chamado em três momentos</h2>
+<p class="lead">A nota passa pela unidade, pela aplicação e pelo fiscal. Só três passos usam a API do RM: <b>ler</b> cadastros e histórico (3), <b>gravar</b> a nota com o título (6) e <b>devolver</b> o que foi gravado para a conferência (7).</p>
+<div class="legend"><span><i class="lg lg-rm"></i>Chamada à API do RM</span><span><i class="lg lg-ok"></i>Conferência bate</span><span><i class="lg lg-bd"></i>Conferência não bate</span></div>
+<figure class="fig"><svg class="flow" viewBox="0 0 1074 1038" role="img" aria-labelledby="ft fd" xmlns="http://www.w3.org/2000/svg">
+<title id="ft">Fluxo da nota: o RM é chamado em três momentos</title>
+<desc id="fd">Diagrama em raias com 9 passos entre unidade, aplicação, fiscal e TOTVS RM. Descrição em texto logo abaixo.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6B7F92"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#067647"/></marker></defs>
+<rect x="16" y="8" width="250" height="1022" rx="12" fill="#F3F7FA" stroke="#DBE5EE"/>
+<text x="141.0" y="44" class="lane">Unidade (app)</text>
+<rect x="280" y="8" width="250" height="1022" rx="12" fill="#F3F7FA" stroke="#DBE5EE"/>
+<text x="405.0" y="44" class="lane">Aplicação</text>
+<rect x="544" y="8" width="250" height="1022" rx="12" fill="#F3F7FA" stroke="#DBE5EE"/>
+<text x="669.0" y="44" class="lane">Fiscal (web)</text>
+<rect x="808" y="8" width="250" height="1022" rx="12" fill="#E6F1F9" stroke="#BFDBEF"/>
+<text x="933.0" y="44" class="lane rm">TOTVS RM (API)</text>
+<path d="M141.0 162 V179.0 H405.0 V194" fill="none" stroke="#6B7F92" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M405.0 266 V283.0 H933.0 V298" fill="none" stroke="#6B7F92" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M933.0 370 V387.0 H405.0 V402" fill="none" stroke="#6B7F92" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M405.0 474 V491.0 H669.0 V506" fill="none" stroke="#6B7F92" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M669.0 578 V595.0 H933.0 V610" fill="none" stroke="#6B7F92" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M933.0 682 V714" fill="none" stroke="#6B7F92" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M933.0 786 V803.0 H405.0 V818" fill="none" stroke="#6B7F92" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M405.0 890 V907.0 H141.0 V922" fill="none" stroke="#067647" stroke-width="2" marker-end="url(#ahg)"/>
+<rect x="229.0" y="893.0" width="88" height="24" rx="12" fill="#fff" stroke="#067647"/><text x="273.0" y="910.0" class="lbl" fill="#067647">bate</text>
+<path d="M405.0 890 V907.0 H669.0 V922" fill="none" stroke="#B42318" stroke-width="2" marker-end="url(#ahr)"/>
+<rect x="493.0" y="893.0" width="88" height="24" rx="12" fill="#fff" stroke="#B42318"/><text x="537.0" y="910.0" class="lbl" fill="#B42318">não bate</text>
+<g><rect x="27.0" y="92" width="228" height="70" rx="10" fill="#FFFFFF" stroke="#1B3043" stroke-width="1.3"/>
+<circle cx="49.0" cy="127.0" r="13" fill="#1B3043"/><text x="49.0" y="132.0" class="num">1</text>
+<text x="71.0" y="122" class="t">Lê chave e boleto</text><text x="71.0" y="144" class="s">e tira as fotos</text>
+</g>
+<g><rect x="291.0" y="196" width="228" height="70" rx="10" fill="#FFFFFF" stroke="#1B3043" stroke-width="1.3"/>
+<circle cx="313.0" cy="231.0" r="13" fill="#1B3043"/><text x="313.0" y="236.0" class="num">2</text>
+<text x="335.0" y="226" class="t">Valida a chave</text><text x="335.0" y="248" class="s">e busca o XML</text>
+</g>
+<g><rect x="819.0" y="300" width="228" height="70" rx="10" fill="#E6F1F9" stroke="#0F7DC2" stroke-width="2.5"/>
+<circle cx="841.0" cy="335.0" r="13" fill="#0F7DC2"/><text x="841.0" y="340.0" class="num">3</text>
+<text x="863.0" y="330" class="t">Lê cadastros</text><text x="863.0" y="352" class="s">e histórico</text>
+<rect x="973.0" y="289" width="68" height="22" rx="11" fill="#0F7DC2"/><text x="1007.0" y="304" class="rmt">leitura</text>
+</g>
+<g><rect x="291.0" y="404" width="228" height="70" rx="10" fill="#FFFFFF" stroke="#1B3043" stroke-width="1.3"/>
+<circle cx="313.0" cy="439.0" r="13" fill="#1B3043"/><text x="313.0" y="444.0" class="num">4</text>
+<text x="335.0" y="434" class="t">Sugere CFOP e CST</text><text x="335.0" y="456" class="s">demais campos: regra fixa</text>
+</g>
+<g><rect x="555.0" y="508" width="228" height="70" rx="10" fill="#FFFFFF" stroke="#1B3043" stroke-width="1.3"/>
+<circle cx="577.0" cy="543.0" r="13" fill="#1B3043"/><text x="577.0" y="548.0" class="num">5</text>
+<text x="599.0" y="538" class="t">Confere e aprova</text><text x="599.0" y="560" class="s">os campos</text>
+</g>
+<g><rect x="819.0" y="612" width="228" height="70" rx="10" fill="#E6F1F9" stroke="#0F7DC2" stroke-width="2.5"/>
+<circle cx="841.0" cy="647.0" r="13" fill="#0F7DC2"/><text x="841.0" y="652.0" class="num">6</text>
+<text x="863.0" y="642" class="t">Grava nota e título</text><text x="863.0" y="664" class="s">uma parcela por boleto</text>
+<rect x="973.0" y="601" width="68" height="22" rx="11" fill="#0F7DC2"/><text x="1007.0" y="616" class="rmt">escrita</text>
+</g>
+<g><rect x="819.0" y="716" width="228" height="70" rx="10" fill="#E6F1F9" stroke="#0F7DC2" stroke-width="2.5"/>
+<circle cx="841.0" cy="751.0" r="13" fill="#0F7DC2"/><text x="841.0" y="756.0" class="num">7</text>
+<text x="863.0" y="746" class="t">Devolve os dados</text><text x="863.0" y="768" class="s">gravados</text>
+<rect x="973.0" y="705" width="68" height="22" rx="11" fill="#0F7DC2"/><text x="1007.0" y="720" class="rmt">leitura</text>
+</g>
+<g><rect x="291.0" y="820" width="228" height="70" rx="10" fill="#FFFFFF" stroke="#1B3043" stroke-width="1.3"/>
+<circle cx="313.0" cy="855.0" r="13" fill="#1B3043"/><text x="313.0" y="860.0" class="num">8</text>
+<text x="335.0" y="850" class="t">Compara com o</text><text x="335.0" y="872" class="s">que foi aprovado</text>
+</g>
+<g><rect x="27.0" y="924" width="228" height="70" rx="10" fill="#FFFFFF" stroke="#067647" stroke-width="1.3"/>
+<circle cx="49.0" cy="959.0" r="13" fill="#067647"/><text x="49.0" y="964.0" class="num">9</text>
+<text x="71.0" y="954" class="t">Unidade vê</text><text x="71.0" y="976" class="s">“Lançado no RM”</text>
+</g>
+<g><rect x="555.0" y="924" width="228" height="70" rx="10" fill="#FFFFFF" stroke="#B42318" stroke-width="1.3"/>
+<circle cx="577.0" cy="959.0" r="13" fill="#B42318"/><text x="577.0" y="964.0" class="num">9</text>
+<text x="599.0" y="954" class="t">Fiscal corrige</text><text x="599.0" y="976" class="s">e reconfere</text>
+</g>
+</svg></figure>
+<details class="txt" open><summary>Passo a passo em texto</summary><ol class="steps"><li><span class="who">Unidade (app)</span> Lê a chave da NF-e e a linha digitável do boleto e tira as fotos.</li><li><span class="who">Aplicação</span> Valida a chave e busca o XML (plataforma de assinatura ou TSS).</li><li><span class="who rmw">TOTVS RM · leitura</span> Lê cadastros e histórico.</li><li><span class="who">Aplicação</span> Sugere CFOP e CST. Os demais campos seguem regra fixa (classificação 3.01.013, Boleto, local 001, competência pela data do computador).</li><li><span class="who">Fiscal (web)</span> Confere e aprova os campos.</li><li><span class="who rmw">TOTVS RM · escrita</span> Grava a nota e o título, com uma parcela por boleto.</li><li><span class="who rmw">TOTVS RM · leitura</span> Devolve os dados gravados.</li><li><span class="who">Aplicação</span> Compara, por parcela, o que foi gravado com o que foi aprovado.</li><li><span class="who">Unidade ou fiscal</span> <b>Bate:</b> a unidade vê “Lançado no RM” e a nota entra na lista por vencimento. <b>Não bate:</b> a nota volta ao fiscal, que corrige e reconfere, e fica bloqueada para pagamento.</li></ol></details>
+<p class="note">Fluxograma trazido do documento “Automação TOTVS RM: o que precisamos da API” (04/11/2026) e ajustado a esta revisão: no passo 4 a IA sugere só CFOP e CST (a classificação passou a ser regra fixa), e no passo 6 entra uma parcela por boleto.</p>
+</section>
+
+<p><strong>O que já sabemos</strong></p>
+<ul>
+<li>Ambiente: a janela do RM indica TOTVS Cloud, acessada por GraphOn GO-Global. A versão e a release do RM ainda não foram confirmadas.</li>
+<li>Volume: 100 a 150 notas por dia (150 a 200 na virada do mês), 20 CNPJs divididos em 3 SCPs, 2 pessoas lançando, cerca de 2 minutos por nota.</li>
+<li>Fluxo atual: Compras → Recebimento de materiais → inclusão de movimento por XML, buscando pela chave de acesso, sem ordem de compra. Tipo de movimento observado: 1.2.02 (NF de Compra de Material c/ Aplicação Direta).</li>
+<li><span class="tag tag-novo">Novo</span> regras vigentes (reunião de 29/10): competência = data do computador no lançamento; classificação 3.01.013, forma de pagamento Boleto e local de estoque 001 fixos; só o tipo 1.2.02 está pronto; CST ainda a definir com o fiscal.</li>
+</ul>
+<p><strong>Prioridade das perguntas</strong></p>
+<ul>
+<li><strong>Bloqueante:</strong> sem a resposta o desenho não se sustenta.</li>
+<li><strong>Importante:</strong> muda escopo, prazo ou custo.</li>
+<li><strong>Desejável:</strong> melhora a solução, mas não impede o início.</li>
+</ul>
+<p>Cada tabela pode receber uma coluna de resposta e de responsável na reunião.</p>
+<h2 id="1-ambiente-e-verso-do-rm">1. Ambiente e versão do RM</h2>
+<p>A versão exata e quem opera o ambiente decidem quais APIs existem e quem pode liberá-las.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="n">#</th>
+<th>O que levantar</th>
+<th>Por que importa</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">1.1</td>
+<td>Versão e release exatas do RM (ex.: 12.1.xx) e último patch aplicado</td>
+<td>Web Services, DataServer e APIs REST mudam entre releases</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">1.2</td>
+<td>Quem opera o ambiente: TOTVS Cloud direto ou parceiro, e o contrato de suporte/SLA</td>
+<td>Define a quem pedir homologação, liberação de portas e usuário de integração</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">1.3</td>
+<td>Banco de dados usado (SQL Server ou Oracle) e se há uma base única para todas as coligadas</td>
+<td>Afeta extração de histórico e modelagem de chaves de lançamento</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">1.4</td>
+<td>Módulos licenciados: Compras, Estoque, Gestão Financeira, Livros Fiscais, TOTVS Colaboração/TSS</td>
+<td>Mostra o que podemos usar e o que teria custo extra</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">1.5</td>
+<td>Licenciamento de integração: o acesso por API consome licença de usuário? Há licença específica?</td>
+<td>Pode gerar custo recorrente ou limitar usuários simultâneos</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">1.6</td>
+<td><span class="tag tag-atualizado">Atualizado</span> mapa de coligadas, filiais e unidades: 20 CNPJs, 3 SCPs e as 8 unidades de Brasília que dividem um CNPJ; qual cadastro do RM liga cada unidade ao centro de custo</td>
+<td>Define como a aplicação escolhe coligada, filial, centro de custo e local de estoque a partir da unidade escolhida no app</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-acesso-segurana-e-ambiente-de-homologao">2. Acesso, segurança e ambiente de homologação</h2>
+<p>Sem um ambiente de teste e um caminho de rede autorizado, nenhuma integração pode ser validada com segurança.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="n">#</th>
+<th>O que levantar</th>
+<th>Por que importa</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">2.1</td>
+<td>Ambiente de homologação: cópia da base de produção, prazo para disponibilizar e frequência de atualização</td>
+<td>Todo teste de lançamento por API deve ocorrer fora da produção</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">2.2</td>
+<td>Usuário de integração dedicado, com perfil mínimo (inclusão de movimento, financeiro, leitura de cadastros)</td>
+<td>Evita usar login de pessoa e limita o dano de um erro</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">2.3</td>
+<td>Caminho de rede: Web Services expostos na internet, VPN ou liberação de IP; portas e certificado TLS</td>
+<td>A aplicação web e o RM precisam se enxergar</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">2.4</td>
+<td>Autenticação das chamadas (usuário e senha, token), validade da sessão e política de troca de senha</td>
+<td>Define como guardar credenciais e renovar acesso</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">2.5</td>
+<td><span class="tag tag-atualizado">Atualizado</span> auditoria: como o RM registra quem criou o movimento e se dá para marcar a origem e o aprovador (Fiscal 1 ou Fiscal 2) em campo livre ou histórico, já que o lançamento usará um usuário de integração</td>
+<td>Permite separar lançamentos automáticos dos manuais e rastrear erros</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">2.6</td>
+<td>Exigências da TOTVS Cloud para sistemas externos (contrato, termo de proteção de dados, testes de segurança)</td>
+<td>Evita bloqueio tardio na entrada em produção</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-integrao-por-api-movimento-itens-impostos-e-financeiro">3. Integração por API: movimento, itens, impostos e financeiro</h2>
+<p>Este é o ponto de maior risco: todo o desenho depende de o RM aceitar, por API, a criação completa do movimento e do título, com uma parcela por boleto. Os itens 3.1 a 3.6 devem ser respondidos primeiro.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="n">#</th>
+<th>O que levantar</th>
+<th>Por que importa</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">3.1</td>
+<td>Interfaces de integração disponíveis nesta versão (wsDataServer, wsProcess, wsConsultaSQL, APIs REST) e qual a TOTVS recomenda para criar movimento</td>
+<td>Escolhe a tecnologia de integração</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">3.2</td>
+<td><span class="tag tag-atualizado">Atualizado</span> existe API ou processo chamável equivalente à "inclusão de movimento por XML" do Recebimento de Materiais (busca pela chave e vínculo de itens)? A nota entra como movimento 1.2.02 (que gera o título) ou direto no Contas a Pagar?</td>
+<td>Se existir, a lógica fiscal permanece no RM; se não, precisamos montar o movimento. A resposta decide quase toda a integração</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">3.3</td>
+<td>Se o movimento tiver de ser montado por nós: campos obrigatórios (cabeçalho, itens, tributos, rateio) e um exemplo de requisição para o tipo 1.2.02</td>
+<td>Permite construir e validar a integração</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">3.4</td>
+<td><span class="tag tag-atualizado">Atualizado</span> cálculo de impostos: a calculadora do RM pode ser acionada por API ou roda ao salvar? Ela respeita o CFOP/CST informado? Plano B: dá para criar o movimento sem impostos calculados, identificado como pendente, para o fiscal concluir no RM?</td>
+<td>Hoje o operador escolhe CFOP/CST e depois calcula os impostos; o fluxo rev. 3 prevê esse plano B se a API não calcular</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">3.5</td>
+<td><span class="tag tag-atualizado">Atualizado</span> vínculo produto do fornecedor × produto do RM: onde fica, como consultar e criar por API e o que acontece com item novo (o fiscal vincula ou pede o cadastro)</td>
+<td>Item sem vínculo vai para a fila de exceções e trava o lançamento até ser resolvido</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">3.6</td>
+<td><span class="tag tag-atualizado">Atualizado</span> financeiro: o lançamento (boleto, valor, vencimento) nasce do movimento ao salvar/faturar ou é criado à parte? Como criar uma parcela por boleto, com valor e vencimento de cada um (a soma é o valor da nota) mesmo diferentes da condição de pagamento, e informar forma de pagamento e linha digitável</td>
+<td>Nota com mais de um boleto gera uma parcela para cada um; hoje o operador integra ao financeiro como passo separado</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">3.7</td>
+<td><span class="tag tag-atualizado">Atualizado</span> como informar centro de custo (rateio) e classificação financeira (3.01.013, fixa no protótipo) por item ou por movimento</td>
+<td>A unidade escolhida no app define o centro de custo e a aplicação preenche os dois campos</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">3.8</td>
+<td>Status do movimento: é possível criá-lo já recebido ou faturado, sem passos manuais? Que transições exigem processo</td>
+<td>Evita que o lançamento fique pela metade</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">3.9</td>
+<td><span class="tag tag-atualizado">Atualizado</span> duplicidade: como o RM trata a mesma chave de acesso lançada duas vezes, como consultar se a nota já existe (inclusive lançada à mão durante a transição) e como repetir uma chamada sem criar cópia</td>
+<td>Impede pagamento em duplicidade; o lançamento manual e o automático vão conviver no início</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">3.10</td>
+<td>Erros e reprocessamento: formato das mensagens, códigos de erro e se a criação de movimento e financeiro é atômica (tudo ou nada)</td>
+<td>Define o tratamento de falhas na aplicação</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">3.11</td>
+<td><span class="tag tag-atualizado">Atualizado</span> local de estoque (001), data de entrada e competência: podem ser informados na criação? A competência é a da gravação (data do computador): que data o RM usa quando a gravação é por API e em que fuso o servidor da TOTVS Cloud trabalha?</td>
+<td>Risco na virada do mês: aprovar em 31/10 e gravar em 01/11 (ou à noite, se o servidor usar outro fuso) lança a nota na competência errada</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">3.12</td>
+<td><span class="tag tag-atualizado">Atualizado</span> outros tipos de movimento (compra para estoque central, uso e consumo, frete, energia elétrica): códigos e particularidades; hoje só o 1.2.02 está pronto</td>
+<td>A primeira versão fica no 1.2.02; os demais entram depois</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">3.13</td>
+<td>Documentação oficial das APIs desta versão e um contato técnico para dúvidas durante o desenvolvimento</td>
+<td>Reduz tentativa e erro</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+<tr>
+<td class="n">3.14</td>
+<td><span class="tag tag-novo">Novo</span> recusa parcial: como registrar no RM cada decisão do fiscal: (A) nota de devolução e novo boleto, (B) lançar o valor da nota e descontar depois, (C) lançar só o valor aceito, com quantidade e valor diferentes do XML</td>
+<td>O tipo de movimento, o vínculo com a nota original e o desconto no título mudam em cada caso</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">3.15</td>
+<td><span class="tag tag-novo">Novo</span> nota reemitida pelo fornecedor (nota nova, ligada à original): como relacionar as duas no RM e o que fazer com o movimento e o título da original</td>
+<td>Evita pagar a nota original e a reemitida</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">3.16</td>
+<td><span class="tag tag-novo">Novo</span> anexos: é possível anexar ao movimento as fotos da DANFE e do boleto e o XML (por exemplo no GED do RM), ou só guardar um link? Limites de tamanho e formato</td>
+<td>As fotos são a evidência do recebimento e do aceite</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-cadastros-e-dados-mestres">4. Cadastros e dados mestres</h2>
+<p>A aplicação precisa ler estes cadastros do RM para validar e sugerir valores, em vez de manter cópias próprias.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="n">#</th>
+<th>O que levantar</th>
+<th>Por que importa</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">4.1</td>
+<td><span class="tag tag-atualizado">Atualizado</span> centros de custo: estrutura de códigos, como a unidade física (ex.: DASA) se liga a filial e CNPJ, e como consultar por API; lista de CNPJ do destinatário por unidade</td>
+<td>A unidade escolhida no app define o centro de custo, inclusive nas 8 unidades de Brasília com o mesmo CNPJ; o CNPJ da nota é conferido contra a unidade e a nota de outra unidade bloqueia o envio</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">4.2</td>
+<td><span class="tag tag-atualizado">Atualizado</span> classificações financeiras: o protótipo trata 3.01.013 (insumos) como fixa; confirmar se vale para todas as notas do 1.2.02 ou se há exceções, e a lista das usadas para gasto operacional e investimento</td>
+<td>Hoje o padrão cobre 70% a 80% das notas; se houver exceções, a regra fixa precisa de uma saída</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">4.3</td>
+<td><span class="tag tag-atualizado">Atualizado</span> fornecedores: consulta por CNPJ, o que ocorre se o fornecedor não existe, quem o cadastra e como (API ou cadastro manual) e onde ficam o contato e o e-mail do fornecedor</td>
+<td>Fornecedor sem cadastro deixa a nota em espera no fiscal, e o aviso ao fornecedor precisa de um contato</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">4.4</td>
+<td><span class="tag tag-atualizado">Atualizado</span> produtos e unidades de medida: como consultar produtos, a conversão de unidade entre fornecedor e RM e quem cadastra produto novo</td>
+<td>Evita itens ligados com quantidade errada e define quem destrava o item novo</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">4.5</td>
+<td>Locais de estoque e a relação de cada unidade com estoque central ou aplicação direta</td>
+<td>Hoje o local é sempre 001 na entrega direta; o protótipo o trata como fixo</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">4.6</td>
+<td>Forma de consultar cadastros (consulta SQL cadastrada, DataServer), limites de volume e frequência de mudança</td>
+<td>Define cache e sincronização na aplicação</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">4.7</td>
+<td>Quem avisa quando um cadastro novo é criado (novo centro de custo, nova unidade)</td>
+<td>Mantém a aplicação alinhada sem reprocessos</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-regras-fiscais-cfop-cst-e-clculo-de-impostos">5. Regras fiscais: CFOP/CST e cálculo de impostos</h2>
+<p>CFOP/CST é o campo que mais exige decisão hoje, porque muda por fornecedor e estado e não há regra fechada. Estas perguntas dizem quanto dele o próprio RM já resolve. No fluxo rev. 3 ele é o único campo que a IA sugere; os demais seguem regras fixas.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="n">#</th>
+<th>O que levantar</th>
+<th>Por que importa</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">5.1</td>
+<td>O RM converte o CFOP de saída do emitente (ex.: 5101) no CFOP de entrada automaticamente? Existe tabela de conversão parametrizada?</td>
+<td>Pode eliminar parte da escolha manual</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">5.2</td>
+<td>Como o RM trata CST/CSOSN de entrada, incluindo Simples Nacional (ex.: CSOSN 0102) e as combinações usadas (tributado, redução de base, isento)</td>
+<td>Define as combinações possíveis e as que são exceção</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">5.3</td>
+<td>Existe regra de tributação ou natureza de operação configurável por fornecedor, UF e produto que determine CFOP/CST?</td>
+<td>Se existir, parte da automação vira configuração do RM, sem IA</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">5.4</td>
+<td>Regime tributário de cada SCP e regras de crédito de ICMS, PIS e COFINS por filial</td>
+<td>Os mesmos itens podem ter tratamento diferente por empresa</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">5.5</td>
+<td>A inclusão por API gera livros fiscais e alimenta a escrituração da mesma forma que a tela?</td>
+<td>Garante que o fiscal não perca registros</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">5.6</td>
+<td><span class="tag tag-atualizado">Atualizado</span> responsável fiscal ou contábil que define e aprova as regras de CFOP/CST usadas na automação, incluindo a regra de CST, hoje a definir</td>
+<td>Regra tributária sugerida pelo sistema precisa de dono; a aprovação em lote da fase 2 exige a regra de CST</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">5.7</td>
+<td>Suporte da release do RM aos campos novos da reforma tributária (IBS/CBS) presentes no XML e o cronograma de atualização</td>
+<td>Mudanças de layout podem quebrar a leitura e o cálculo</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+<tr>
+<td class="n">5.8</td>
+<td><span class="tag tag-novo">Novo</span> aprovação em lote (fase 2): quando uma regra aprendida pode ser aplicada sem revisão individual (mínimo de confirmações, fornecedores elegíveis) e quem pode desativá-la</td>
+<td>A IA só sugere CFOP/CST; sem critério, o lote repetiria um erro em várias notas</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">5.9</td>
+<td><span class="tag tag-novo">Novo</span> aceite do recebimento: a foto da DANFE com aceite manuscrito, usuário e horário registrados no app vale como comprovante para o fiscal e o contábil?</td>
+<td>Define se a evidência do app basta ou se o aceite manuscrito precisa seguir guardado</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-xml-documentos-eletrnicos-e-manifestao-do-destinatrio">6. XML, documentos eletrônicos e manifestação do destinatário</h2>
+<p>A aplicação precisa do XML pela chave de acesso, e a recusa de carga pode exigir um evento na Sefaz. Falta definir de onde o XML vem e quem registra o evento.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="n">#</th>
+<th>O que levantar</th>
+<th>Por que importa</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">6.1</td>
+<td>O RM usa TOTVS Colaboração ou TSS? Está configurado para os 20 CNPJs?</td>
+<td>É o caminho nativo para XML e eventos de NF-e</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">6.2</td>
+<td>De onde o RM busca o XML hoje ao informar a chave (Distribuição DF-e da Sefaz, plataforma de assinatura ou outra fonte)</td>
+<td>Define se a aplicação precisa de outra fonte</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">6.3</td>
+<td>É possível obter o XML por API a partir da chave de acesso, ou só pelo importador da tela?</td>
+<td>Sem isso, a aplicação depende de outra fonte de XML</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">6.4</td>
+<td><span class="tag tag-atualizado">Atualizado</span> plataforma de assinatura que recebe a NF-e na emissão: produto, API ou exportação de XML, webhook e custo. Ela também lista as notas esperadas por CNPJ e informa o cancelamento feito pelo fornecedor (até 24 h)?</td>
+<td>O app mostra as notas esperadas e avisa o cancelamento; sem essa API, a lista precisa de outra fonte (TSS ou Distribuição DF-e)</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">6.5</td>
+<td>Certificados digitais: quais CNPJs têm certificado, tipo (A1 ou A3), onde estão instalados e prazo de renovação</td>
+<td>A consulta direta à Sefaz exige certificado de cada CNPJ</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">6.6</td>
+<td><span class="tag tag-atualizado">Atualizado</span> manifestação do destinatário (ciência, confirmação, desconhecimento, operação não realizada): o RM registra e pode ser acionado por API? O que se registra na recusa total e o que na recusa parcial (nota de devolução)?</td>
+<td>Atende a recusa de carga no app; o registro na Sefaz ainda precisa ser definido com o fiscal</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">6.7</td>
+<td><span class="tag tag-atualizado">Atualizado</span> nota ainda não disponível na Sefaz no momento do recebimento: atraso típico, como o RM se comporta e se o movimento pode ser incluído sem XML quando a nova busca falhar (o fiscal conclui no RM)</td>
+<td>O fluxo prevê nova busca do XML e, se falhar, conclusão pelo fiscal; o app alerta a nota esperada que não chegou há mais de 24 h</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">6.8</td>
+<td><span class="tag tag-atualizado">Atualizado</span> validação da chave: o RM confere dígito verificador e situação (autorizada ou cancelada)? Depois do lançamento, há evento ou consulta que avise o cancelamento, e como cancelar o movimento e o título já criados?</td>
+<td>Evita pagar nota cancelada; o monitoramento depois do lançamento está a validar com a TOTVS</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">6.9</td>
+<td>Outros documentos no escopo futuro (CT-e de frete, energia elétrica, NFS-e) e onde ficam os XMLs</td>
+<td>Define a evolução depois da NF-e de insumos</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-histrico-de-dados-para-a-base-de-conhecimento">7. Histórico de dados para a base de conhecimento</h2>
+<p>O histórico de lançamentos cruzado com os XMLs permite medir quanto do CFOP/CST é previsível, antes de o primeiro operador usar o sistema novo.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="n">#</th>
+<th>O que levantar</th>
+<th>Por que importa</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">7.1</td>
+<td>Forma de acesso de leitura ao histórico: consulta SQL cadastrada, relatório, exportação ou acesso somente leitura ao banco</td>
+<td>Em ambiente hospedado o acesso direto ao banco nem sempre é liberado</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">7.2</td>
+<td><span class="tag tag-atualizado">Atualizado</span> entidades a extrair: movimento (cabeçalho, itens, tributos), rateio por centro de custo, financeiro e vínculos de produto, com foco no CFOP e no CST finais por fornecedor, UF e produto (o único alvo da IA)</td>
+<td>Formam o conjunto de treino e de conferência; classificação, forma de pagamento, local de estoque e competência seguem regras fixas</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">7.3</td>
+<td>Período disponível, volume por ano e desde quando os dados seguem o padrão atual de lançamento</td>
+<td>Define a quantidade de exemplos por fornecedor</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">7.4</td>
+<td>Como identificar lançamentos corrigidos depois (alteração, estorno, cancelamento) e se o RM guarda o histórico de edição</td>
+<td>Corrigido depois é o principal sinal de que o lançamento estava errado</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">7.5</td>
+<td>Onde ficam os XMLs das notas já lançadas (por exemplo no GED do RM) e como relacioná-los ao movimento pela chave</td>
+<td>Sem o XML, o histórico não mostra a origem de CFOP/CST</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">7.6</td>
+<td>Janelas e limites de extração para não afetar o desempenho da operação</td>
+<td>Evita lentidão no RM em horário de lançamento</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">7.7</td>
+<td>Autorização contratual da TOTVS Cloud para extrair e tratar esses dados fora do ambiente</td>
+<td>Pode exigir termo ou aprovação formal</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-financeiro-pagamento-e-conferncia">8. Financeiro, pagamento e conferência</h2>
+<p>Hoje a equipe de lançamento e a pessoa que paga conferem à mão o RM contra a pasta do dia. Estas perguntas dizem se a conferência e o pagamento podem ser automatizados sobre os dados do RM.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="n">#</th>
+<th>O que levantar</th>
+<th>Por que importa</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">8.1</td>
+<td><span class="tag tag-atualizado">Atualizado</span> consultas ou relatórios para listar movimentos e títulos por dia, filial e chave de acesso, via API, com as parcelas (valor, vencimento e linha digitável)</td>
+<td>Base da conferência automática por parcela entre a aplicação e o RM; a divergência bloqueia a nota na lista de pagamento</td>
+<td><span class="pr pr-b">Bloqueante</span></td>
+</tr>
+<tr>
+<td class="n">8.2</td>
+<td><span class="tag tag-atualizado">Atualizado</span> campo do título que guarda a linha digitável ou o código de barras de cada boleto (por parcela)</td>
+<td>A lista de pagamento já traz a linha digitável validada; o RM precisa guardá-la por parcela</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">8.3</td>
+<td>Geração de remessa bancária (CNAB) de pagamento para o Itaú: layout, processo e se pode ser feita por lote</td>
+<td>Permite pagar por lote em vez de manualmente</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">8.4</td>
+<td>Integração com DDA ou extrato bancário para conferir boletos recebidos contra os títulos</td>
+<td>Detecta boleto divergente ou não lançado</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+<tr>
+<td class="n">8.5</td>
+<td><span class="tag tag-atualizado">Atualizado</span> baixa de título pago: a aplicação marca a nota como paga no fim do ciclo; como refletir isso no RM (baixa por API, retorno bancário ou baixa manual) e qual é a fonte do "pago"</td>
+<td>Fecha o ciclo e evita pagamento em duplicidade</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">8.6</td>
+<td>Correção ou cancelamento de movimento e título criados por API: processo, permissões e impacto fiscal e financeiro</td>
+<td>Todo erro precisa ter caminho de correção definido</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">8.7</td>
+<td><span class="tag tag-atualizado">Atualizado</span> consulta de títulos a vencer por data e filial, para reconciliar a lista por vencimento e o compromisso do mês (valor e vencimento vindos do app)</td>
+<td>Substitui o script diário que move arquivos por vencimento; o gestor financeiro vê o que vence no mês</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">8.8</td>
+<td>Fluxo de aprovação de pagamento existente no RM, se houver</td>
+<td>Pode ser exigência para títulos criados automaticamente</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-requisitos-no-funcionais-desempenho-limites-suporte-e-custo">9. Requisitos não funcionais: desempenho, limites, suporte e custo</h2>
+<p>O volume é modesto (100 a 200 notas por dia), mas a integração precisa continuar estável quando o RM atualiza, fica lento ou sai do ar.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="n">#</th>
+<th>O que levantar</th>
+<th>Por que importa</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">9.1</td>
+<td>Limites de uso da API: requisições por minuto, tamanho de lote, tempo máximo por chamada</td>
+<td>Dimensiona os picos da virada do mês (150 a 200 notas por dia)</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">9.2</td>
+<td>Tempo típico de criação de um movimento completo e horários de maior carga do RM</td>
+<td>Define se o envio é imediato ou em fila</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">9.3</td>
+<td>Disponibilidade contratada e janelas de manutenção</td>
+<td>A aplicação deve guardar e reenviar lançamentos se o RM estiver fora do ar</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">9.4</td>
+<td>Política de atualização do RM: aviso prévio e compatibilidade das APIs após mudança de release</td>
+<td>Evita que uma atualização quebre a integração sem aviso</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">9.5</td>
+<td>Canal e prazo de suporte técnico para dúvidas de integração e custo de horas de consultoria</td>
+<td>Prevê o ritmo do desenvolvimento</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">9.6</td>
+<td>Custos envolvidos: licenças, uso de API, ambiente de homologação adicional, horas do parceiro</td>
+<td>Entra no orçamento do projeto</td>
+<td><span class="pr pr-i">Importante</span></td>
+</tr>
+<tr>
+<td class="n">9.7</td>
+<td>Acesso a logs de integração do RM para diagnosticar falhas</td>
+<td>Acelera a correção de erros em produção</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+<tr>
+<td class="n">9.8</td>
+<td>Ponto de restauração ou backup antes de ativar a integração em produção</td>
+<td>Reduz o risco de correção em massa</td>
+<td><span class="pr pr-d">Desejável</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-responsveis-e-prximos-passos">10. Responsáveis e próximos passos</h2>
+<p>A reunião técnica precisa reunir estes perfis, porque as perguntas cruzam infraestrutura, compras, financeiro e fiscal.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Perfil</th>
+<th>Responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsável pelo ambiente (TOTVS Cloud ou parceiro)</td>
+<td>Seções 1, 2 e 9: versão, homologação, rede, usuário de integração, limites e suporte</td>
+</tr>
+<tr>
+<td>Consultor RM de Compras e Estoque</td>
+<td>Seções 3 e 4: movimento por API, vínculo de produto, tipos de movimento, recusa parcial, nota reemitida e cadastros</td>
+</tr>
+<tr>
+<td>Consultor RM Financeiro</td>
+<td>Seção 8 e itens 3.6 e 4.2: título, parcela por boleto, remessa bancária e baixa</td>
+</tr>
+<tr>
+<td>Consultor RM Fiscal (TSS ou Colaboração)</td>
+<td>Seções 5 e 6: CFOP/CST, impostos, XML e manifestação do destinatário</td>
+</tr>
+<tr>
+<td>Contador ou responsável fiscal da empresa</td>
+<td>Itens 5.4, 5.6, 5.8 e 5.9: regime por SCP, regra de CST, aprovação em lote e aceite do recebimento</td>
+</tr>
+<tr>
+<td>Administrador da plataforma de assinatura</td>
+<td>Item 6.4: acesso ao XML por API ou exportação</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decisões internas pendentes (da Cook, não da TOTVS)</strong></p>
+<ul>
+<li>Prazos para notas em espera (valor divergente, tipo a definir, fornecedor sem cadastro) e quem é avisado quando vencem.</li>
+<li>Quem cadastra produto novo e fornecedor sem cadastro, e o contato do fornecedor para os avisos.</li>
+<li>Quantas confirmações uma regra aprendida precisa para valer na fase 2.</li>
+<li>Meta de ganho: hoje são cerca de 2 minutos por nota; o tempo por nota e o acerto das sugestões ainda estão "a medir".</li>
+<li>Escopo de tipos de movimento: só o 1.2.02 está pronto; frete, energia, uso e consumo e estoque central ficam fora da primeira versão.</li>
+</ul>
+<p><strong>Próximos passos</strong></p>
+<ol>
+<li>Confirmar a versão do RM pela opção Sobre do próprio sistema e identificar quem administra o ambiente.</li>
+<li>Enviar este documento ao responsável e agendar a reunião técnica.</li>
+<li>Priorizar as respostas bloqueantes: 3.1 a 3.6, 3.9, 4.1, 4.3, 5.6, 6.1 a 6.3, 7.1 e 8.1.</li>
+<li>Em homologação, criar por API uma nota real (a NF 9.675 do exemplo, com item, impostos e financeiro) e comparar com o lançamento manual.</li>
+<li>Repetir o teste nos casos de borda: nota com dois boletos (uma parcela por boleto), recusa parcial A, B e C, nota reemitida, nota cancelada depois de lançada, nota duplicada e gravação na virada do mês.</li>
+<li>Só então fechar o escopo da primeira versão e o cronograma.</li>
+</ol>
+<footer><span>Tsuria · Levantamento de requisitos técnicos</span><span>Revisão de 05/11/2026</span></footer>
+</main></body></html>

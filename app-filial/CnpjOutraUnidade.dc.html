@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nota de outra unidade</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./cook.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.chk{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;font-size:16px;font-weight:500}.chk input{width:22px;height:22px;accent-color:#E7720D;flex:none}.sm{font-size:14px}</style>
+</helmet>
+<div class="ph">
+<div class="ph-top" style="background:#5A1A16"><a href="Leitura.dc.html" class="back" style="color:#F5D3D0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Voltar</a><div class="hd">Nota de outra unidade</div><div class="sub" style="color:#F5D3D0">O envio está bloqueado</div></div>
+  <div class="ph-main" style="gap:10px">
+    <div class="card li" style="border-color:#F2B8B3;background:#FFF6F5">
+      <div class="row" style="gap:8px"><span style="color:var(--bd)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg></span><b class="hd" style="font-size:15px;color:var(--bd)">O destinatário não é a unidade escolhida</b></div>
+      <div class="sm">Esta nota foi emitida para outra unidade. Se você enviar assim, o custo cairia no Hospital Regional da Asa Norte.</div>
+    </div>
+    <div class="card" style="padding:4px 14px">
+      <div class="kv"><span class="mut">Nota</span><b>NF 11.875 · Hortifruti Vale Verde</b></div>
+      <div class="kv"><span class="mut">Destinatário na nota</span><b>Escola Parque Sul</b></div>
+      <div class="kv"><span class="mut">Unidade escolhida no app</span><b>Hospital Regional da Asa Norte</b></div>
+    </div>
+    <div class="card li" style="background:var(--in-bg);border-color:#BBD6EE">
+      <div class="sm" style="color:#0A3F73">Se você está mesmo recebendo na Escola Parque Sul, troque a unidade. Se a unidade não aparece na sua lista, o seu perfil não atende lá: chame o fiscal.</div>
+    </div>
+    <p class="note" style="margin:0 2px">Dados de exemplo. O app compara o CNPJ do destinatário no XML com a unidade escolhida; a mesma conferência aparece para o fiscal.</p>
+  </div>
+  <div class="ph-foot"><a href="Leitura.dc.html" class="btn btn-s">Ler outra nota</a><a href="EscolherUnidade.dc.html" class="btn btn-p">Trocar a unidade</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

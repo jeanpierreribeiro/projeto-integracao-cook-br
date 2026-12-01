@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Escolher a unidade</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./cook.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.chk{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;font-size:16px;font-weight:500}.chk input{width:22px;height:22px;accent-color:#E7720D;flex:none}.sm{font-size:14px}</style>
+</helmet>
+<div class="ph">
+<div class="ph-top"><div class="hd">Olá, Marcos</div><div class="sub">Perfil: agente de recebimento · 3 unidades</div></div>
+  <div class="ph-main">
+    <div class="lbl">Onde você está recebendo agora?</div>
+    <div class="card" style="overflow:hidden">
+      <label class="chk" style="align-items:flex-start"><input type="radio" name="un" checked="" style="margin-top:2px"><span><b class="hd" style="font-size:15px">Hospital Regional da Asa Norte</b><br><span class="mut sm">Centro de custo: Hospital Regional da Asa Norte</span></span></label>
+      <label class="chk" style="align-items:flex-start;border-top:1px solid #F0ECF2"><input type="radio" name="un" style="margin-top:2px"><span><b class="hd" style="font-size:15px">Escola Parque Sul</b><br><span class="mut sm">Centro de custo: Escola Parque Sul</span></span></label>
+      <label class="chk" style="align-items:flex-start;border-top:1px solid #F0ECF2"><input type="radio" name="un" style="margin-top:2px"><span><b class="hd" style="font-size:15px">Usina Taquaral</b><br><span class="mut sm">Centro de custo: Usina Taquaral</span></span></label>
+    </div>
+    <div class="card li" style="background:var(--in-bg);border-color:#BBD6EE">
+      <div style="font-size:14.5px;color:#0A3F73">O centro de custo de cada lançamento vem da unidade escolhida aqui. Antes de enviar, você vê a unidade na tela de conferência.</div>
+    </div>
+    <p class="note" style="margin:0 2px">Agente com uma unidade só não vê esta tela. Dados de exemplo.</p>
+  </div>
+  <div class="ph-foot"><a href="Login.dc.html" class="btn btn-s">Sair</a><a href="Main.dc.html" class="btn btn-p">Continuar</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

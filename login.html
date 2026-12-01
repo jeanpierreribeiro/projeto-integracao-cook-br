@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Acesso · Automação de entrada de NFs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Tsuria · Manual de Identidade Visual v1.0 (out/2026) */
+:root{
+  --azul:#0F7DC2; --marinho:#0E2133; --profundo:#1B3043; --aco:#6B7F92;
+  --nevoa:#DBE5EE; --gelo:#F3F7FA; --brisa:#E6F1F9;
+  --tit:"Bahnschrift","DIN Alternate","Inter",Arial,sans-serif;
+  --txt:"Inter",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--gelo);color:var(--profundo);font:400 15.5px/1.55 var(--txt);display:flex;flex-direction:column}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.card{width:100%;max-width:420px;background:#fff;border:1px solid var(--nevoa);border-radius:16px;padding:36px 36px 32px}
+.brand svg{display:block;height:56px;width:auto;margin:0 0 22px}
+.kick{margin:0 0 10px;font:500 12px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--aco)}
+h1{margin:0 0 8px;font:600 28px/1.15 var(--tit);color:var(--marinho)}
+.lead{margin:0 0 24px;color:var(--profundo)}
+label{display:block;margin:0 0 6px;font:500 12px/1.4 var(--txt);letter-spacing:.1em;text-transform:uppercase;color:var(--aco)}
+.field{position:relative}
+input{width:100%;min-height:50px;padding:0 48px 0 14px;border:1.5px solid var(--nevoa);border-radius:10px;background:#fff;font:500 16px var(--txt);color:var(--marinho);letter-spacing:.04em}
+input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px var(--brisa)}
+input[aria-invalid=true]{border-color:#B42318}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--aco);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.eye:hover{background:var(--gelo);color:var(--marinho)}
+.eye svg{width:20px;height:20px}
+button.go{margin-top:16px;width:100%;min-height:50px;border:0;border-radius:10px;background:var(--azul);color:#fff;font:600 16px var(--txt);cursor:pointer;transition:background .18s}
+button.go:hover{background:#0B6BA8}
+button.go:disabled{opacity:.7;cursor:progress}
+:focus-visible{outline:3px solid #7CC0EC;outline-offset:2px}
+.msg{display:none;margin:0 0 16px;padding:10px 12px;border-radius:10px;font-size:14px}
+.msg.err{background:#FEF3F2;border:1px solid #FECDCA;color:#912018}
+.msg.ok{background:var(--brisa);border:1px solid #BFDBEF;color:#0A5E93}
+.msg.on{display:block}
+.help{margin:18px 0 0;font-size:13.5px;color:var(--aco)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--nevoa);font:500 11.5px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--aco)}
+@media (max-width:480px){.card{padding:28px 22px 24px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+  <form class="card" method="post" action="/api/entrar" autocomplete="off" novalidate>
+    <div class="brand"><svg role="img" aria-label="Tsuria" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 256">
+  <title>Tsuria</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="Símbolo___3_cores" data-name="Símbolo • 3 cores">
+      <path id="Corpo_e_asa___azul_escuro" data-name="Corpo e asa • azul escuro" d="M4 41 C11.326 42.919 27.687 53.012 35.162 57.071 C52.876 66.687 71.123 76.091 88.948 85.49 C100.744 91.71 112.449 97.744 124.181 104.081 C127.841 106.057 131.963 107.236 135.259 109.877 C138.968 112.848 148.572 126.683 152.305 131.44 C157.833 138.483 150.214 141.957 155.771 148.322 C160.642 153.901 162.983 149.903 167.101 151.847 C168.61 152.56 182.964 170.302 183.348 172.098 C183.86 174.489 178.693 184.121 176.827 185.38 C174.877 186.697 171.333 186.594 170.03 188.625 C167.346 192.806 170.673 198.217 175.542 197.508 C181.064 196.704 179.362 191.42 180.446 187.789 C181.721 183.515 189.55 176.418 189.473 172.478 C189.391 168.21 174.472 154.017 172.062 149.051 C170.411 145.649 172.95 139.96 170.689 137.237 C167.71 133.647 164.212 133.643 159.935 133.435 L147.027 116.107 L218.998 154.999 L219 154.002 L220 154.002 C218.685 158.717 209.617 166.559 206.123 170.299 C189.004 188.626 176.511 203.687 155.07 218 C154.586 207.768 151.505 179.366 153.839 171.322 L175 171.322 L174.984 169.998 C159.184 168.023 141.527 163.37 125.77 160.024 C121.82 159.185 112.27 157.994 109.201 156.391 C104.039 153.697 99.845 146.546 95.953 142.376 C79.297 124.532 63.052 106.506 46.799 88.328 C36.831 77.178 26.563 66.35 16.614 55.138 C12.535 50.541 7.358 46.358 4 41 Z" fill="#0e2133"/>
+      <path id="Bico___azul_escuro" data-name="Bico • azul escuro" d="M244.096 87.012 L293.975 98.997 L294 100.488 L239.911 100.488 Z" fill="#0e2133"/>
+      <path id="Asa_superior___azul" data-name="Asa superior • azul" d="M99 4 L101 4 L199.036 137.518 C191.425 133.713 116.32 92.882 115.646 91.814 C114.054 89.29 108.235 53.709 107.181 47.803 C105.27 37.102 102.574 12.846 99 4 Z" fill="#028afd"/>
+      <path id="Detalhe_circular___azul" data-name="Detalhe circular • azul" d="M157.413 142.5 C157.413 139.414 159.914 136.913 163 136.913 C166.086 136.913 168.587 139.414 168.587 142.5 C168.587 145.586 166.086 148.087 163 148.087 C159.914 148.087 157.413 145.586 157.413 142.5 Z" fill="#028afd"/>
+      <path id="Pescoço___azul_médio" data-name="Pescoço • azul médio" d="M218 154 C216.423 148.339 202.755 136.528 201.766 132.384 C200.764 128.189 229.064 99.885 230.988 93.049 L241.988 88.075 L221 154 Z" fill="#1b3043"/>
+      <path id="Cauda___azul_médio" data-name="Cauda • azul médio" d="M153 174.215 C153.638 187.707 155.902 206.112 155 218.999 L111 252 Z" fill="#1b3043"/>
+    </g>
+  </g>
+</svg></div>
+    <p class="kick">Projeto Automação Totvs · Cook Brasil</p>
+    <h1>Acesso ao protótipo</h1>
+    <p class="lead">Este material é restrito. Digite o código de acesso que você recebeu para continuar.</p>
+
+    <p class="msg err" id="erro" role="alert">Código incorreto. Confira e tente de novo.</p>
+    <p class="msg ok" id="saiu" role="status">Você saiu. Para voltar, digite o código de novo.</p>
+
+    <label for="codigo">Código de acesso</label>
+    <div class="field">
+      <input id="codigo" name="codigo" type="password" required autofocus spellcheck="false" autocapitalize="off">
+      <button class="eye" type="button" id="ver" aria-label="Mostrar código" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <input type="hidden" name="next" id="next" value="/">
+    <button class="go" type="submit" id="go">Entrar</button>
+    <p class="help">Não tem o código? Peça a quem compartilhou o link com você.</p>
+  </form>
+</main>
+<footer><span>Tsuria · Automação de entrada de NFs</span><span>Acesso restrito</span></footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), inp=document.getElementById('codigo');
+  var n=q.get('next'); if(n && n.charAt(0)==='/' && n.charAt(1)!=='/') document.getElementById('next').value=n;
+  if(q.get('erro')){document.getElementById('erro').classList.add('on'); inp.setAttribute('aria-invalid','true'); inp.setAttribute('aria-describedby','erro');}
+  else if(q.get('saiu')) document.getElementById('saiu').classList.add('on');
+  var ver=document.getElementById('ver');
+  ver.addEventListener('click',function(){var on=inp.type==='password'; inp.type=on?'text':'password'; ver.setAttribute('aria-pressed',String(on)); ver.setAttribute('aria-label',on?'Ocultar código':'Mostrar código'); inp.focus();});
+  document.querySelector('form').addEventListener('submit',function(e){
+    if(!inp.value.trim()){e.preventDefault(); inp.setAttribute('aria-invalid','true'); inp.focus(); return;}
+    var b=document.getElementById('go'); b.disabled=true; b.textContent='Entrando…';
+  });
+})();
+</script>
+</body>
+</html>

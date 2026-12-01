@@ -1,0 +1,9 @@
+{
+  "name": "prototipo-automacao-nfs",
+  "private": true,
+  "type": "module",
+  "description": "Protótipo da automação de entrada de NFs (Cook Brasil) com acesso por código",
+  "dependencies": {
+    "@vercel/functions": "^3.12.0"
+  }
+}
