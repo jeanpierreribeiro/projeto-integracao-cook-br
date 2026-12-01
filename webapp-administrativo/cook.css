@@ -71,3 +71,8 @@ a{color:inherit;text-decoration:none}
 .bar i{display:block;height:100%;background:var(--or)}
 .nw{white-space:nowrap}
 .tbl td.u{min-width:150px}
+
+/* Logo Cook Brasil: arte original sobre placa branca, para manter o "BRASIL" legível no fundo roxo */
+.logo-plate{display:inline-flex;align-self:flex-start;align-items:center;background:#fff;border-radius:10px;padding:8px 12px;line-height:0}
+.logo-plate img{display:block;height:40px;width:auto}
+.wb-side .brand .logo-plate{margin-bottom:8px}
