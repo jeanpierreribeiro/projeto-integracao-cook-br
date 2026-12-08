@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposta Tsuria · Cook Brasil · Automação de entrada de NFs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Tsuria · Manual de Identidade Visual v1.0 (out/2026) */
+:root{
+  --azul:#0F7DC2; --marinho:#0E2133; --profundo:#1B3043; --aco:#6B7F92;
+  --nevoa:#DBE5EE; --gelo:#F3F7FA; --brisa:#E6F1F9;
+  --tit:"Bahnschrift","DIN Alternate","Inter",Arial,sans-serif;
+  --txt:"Inter",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--gelo);color:var(--profundo);font:400 15.5px/1.6 var(--txt)}
+main{max-width:980px;margin:0 auto;padding:44px 48px 40px;background:#fff}
+p,li{max-width:75ch}
+b,strong{color:var(--marinho);font-weight:600}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
+.top svg{height:56px;width:auto;margin:14px 14px 14px 0;flex:none}
+.tag{font:500 12px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--aco);text-align:right}
+.kick{margin:0 0 10px;font:500 12px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--azul)}
+h1{margin:0 0 10px;font:600 38px/1.12 var(--tit);color:var(--marinho);max-width:24ch}
+.sub{margin:0 0 26px;font:400 20px/1.4 var(--tit);color:var(--profundo)}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--nevoa);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.meta div{padding:12px 16px;border-right:1px solid var(--nevoa)}
+.meta div:last-child{border-right:0}
+.meta span{display:block;font:500 11px/1.4 var(--txt);letter-spacing:.1em;text-transform:uppercase;color:var(--aco);margin-bottom:2px}
+.meta b{font:600 15px/1.35 var(--tit)}
+h2{margin:46px 0 12px;font:600 24px/1.25 var(--tit);color:var(--marinho)}
+h2::before{content:"";display:block;width:32px;height:3px;background:var(--azul);border-radius:2px;margin-bottom:12px}
+h3{margin:0 0 6px;font:600 19px/1.25 var(--tit);color:var(--marinho)}
+.lbl{margin:16px 0 6px;font:500 11.5px/1.4 var(--txt);letter-spacing:.1em;text-transform:uppercase;color:var(--aco)}
+ul,ol{margin:0;padding-left:22px}li{margin:5px 0}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 4px}
+.nums div{border:1px solid var(--nevoa);background:var(--gelo);border-radius:12px;padding:14px 16px}
+.nums b{display:block;font:600 28px/1 var(--tit);margin-bottom:6px}
+.nums span{font-size:13.5px;color:var(--aco)}
+.nums .dk{background:var(--marinho);border-color:var(--marinho)}.nums .dk b,.nums .dk span{color:#fff}
+.steps{display:grid;gap:16px;margin-top:18px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:0 18px;border:1px solid var(--nevoa);border-radius:14px;padding:22px 24px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--marinho);color:#fff;display:flex;align-items:center;justify-content:center;font:600 18px var(--tit)}
+.step .goal{margin:0 0 4px;color:var(--profundo)}
+.step .out{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--brisa);font-size:14.5px}
+.step .out b{display:block;font:500 11px/1.4 var(--txt);letter-spacing:.1em;text-transform:uppercase;color:#0A5E93;margin-bottom:2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--nevoa);border-radius:12px;padding:18px 20px}
+.box.soft{background:var(--gelo)}
+.box h3{font-size:17px}
+.price{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--marinho);margin-top:16px}
+.price .v{background:var(--marinho);color:#fff;padding:26px 28px}
+.price .v span{display:block;font:500 12px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:#A9C7E0}
+.price .v strong{display:block;color:#fff;font:600 44px/1.1 var(--tit);margin:8px 0 6px;letter-spacing:-.01em}
+.price .v p{margin:0;color:#D4E3F0;font-size:14.5px}
+.price dl{margin:0;padding:18px 26px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-content:center;background:#fff}
+.price dt{font:500 11.5px/1.5 var(--txt);letter-spacing:.08em;text-transform:uppercase;color:var(--aco);padding-top:2px}
+.price dd{margin:0;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:12px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--nevoa);vertical-align:top}
+th{background:var(--gelo);font:500 11.5px/1.4 var(--txt);letter-spacing:.08em;text-transform:uppercase;color:var(--aco)}
+td.w{white-space:nowrap;color:var(--marinho);font-weight:600}
+.note{font-size:13.5px;color:var(--aco)}
+.sign{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid var(--nevoa)}
+.sign div{min-width:240px}
+.sign span{display:block;font:500 11px/1.4 var(--txt);letter-spacing:.1em;text-transform:uppercase;color:var(--aco);margin-bottom:4px}
+.sign b{font:600 17px/1.3 var(--tit)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:14px;border-top:1px solid var(--nevoa);font:500 11.5px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--aco)}
+@media (max-width:760px){main{padding:26px 18px}h1{font-size:28px}.meta,.nums,.cols,.price{grid-template-columns:1fr}.meta div{border-right:0;border-bottom:1px solid var(--nevoa)}.step{grid-template-columns:1fr}.step .n{margin-bottom:10px}}
+@page{size:A4;margin:16mm 16mm 18mm}
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{padding:0;max-width:none}
+  p,li{max-width:none;orphans:3;widows:3}
+  .step,.box,.price,.nums,.meta,table,tr,.sign,.cols{break-inside:avoid}
+  h2,h3,.lbl{break-after:avoid}
+  h2{break-inside:avoid}
+  .price{grid-template-columns:1fr 1.1fr}
+  h2{margin-top:34px}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><svg role="img" aria-label="Tsuria" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 256">
+  <title>Tsuria</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="Símbolo___3_cores" data-name="Símbolo • 3 cores">
+      <path id="Corpo_e_asa___azul_escuro" data-name="Corpo e asa • azul escuro" d="M4 41 C11.326 42.919 27.687 53.012 35.162 57.071 C52.876 66.687 71.123 76.091 88.948 85.49 C100.744 91.71 112.449 97.744 124.181 104.081 C127.841 106.057 131.963 107.236 135.259 109.877 C138.968 112.848 148.572 126.683 152.305 131.44 C157.833 138.483 150.214 141.957 155.771 148.322 C160.642 153.901 162.983 149.903 167.101 151.847 C168.61 152.56 182.964 170.302 183.348 172.098 C183.86 174.489 178.693 184.121 176.827 185.38 C174.877 186.697 171.333 186.594 170.03 188.625 C167.346 192.806 170.673 198.217 175.542 197.508 C181.064 196.704 179.362 191.42 180.446 187.789 C181.721 183.515 189.55 176.418 189.473 172.478 C189.391 168.21 174.472 154.017 172.062 149.051 C170.411 145.649 172.95 139.96 170.689 137.237 C167.71 133.647 164.212 133.643 159.935 133.435 L147.027 116.107 L218.998 154.999 L219 154.002 L220 154.002 C218.685 158.717 209.617 166.559 206.123 170.299 C189.004 188.626 176.511 203.687 155.07 218 C154.586 207.768 151.505 179.366 153.839 171.322 L175 171.322 L174.984 169.998 C159.184 168.023 141.527 163.37 125.77 160.024 C121.82 159.185 112.27 157.994 109.201 156.391 C104.039 153.697 99.845 146.546 95.953 142.376 C79.297 124.532 63.052 106.506 46.799 88.328 C36.831 77.178 26.563 66.35 16.614 55.138 C12.535 50.541 7.358 46.358 4 41 Z" fill="#0e2133"/>
+      <path id="Bico___azul_escuro" data-name="Bico • azul escuro" d="M244.096 87.012 L293.975 98.997 L294 100.488 L239.911 100.488 Z" fill="#0e2133"/>
+      <path id="Asa_superior___azul" data-name="Asa superior • azul" d="M99 4 L101 4 L199.036 137.518 C191.425 133.713 116.32 92.882 115.646 91.814 C114.054 89.29 108.235 53.709 107.181 47.803 C105.27 37.102 102.574 12.846 99 4 Z" fill="#028afd"/>
+      <path id="Detalhe_circular___azul" data-name="Detalhe circular • azul" d="M157.413 142.5 C157.413 139.414 159.914 136.913 163 136.913 C166.086 136.913 168.587 139.414 168.587 142.5 C168.587 145.586 166.086 148.087 163 148.087 C159.914 148.087 157.413 145.586 157.413 142.5 Z" fill="#028afd"/>
+      <path id="Pescoço___azul_médio" data-name="Pescoço • azul médio" d="M218 154 C216.423 148.339 202.755 136.528 201.766 132.384 C200.764 128.189 229.064 99.885 230.988 93.049 L241.988 88.075 L221 154 Z" fill="#1b3043"/>
+      <path id="Cauda___azul_médio" data-name="Cauda • azul médio" d="M153 174.215 C153.638 187.707 155.902 206.112 155 218.999 L111 252 Z" fill="#1b3043"/>
+    </g>
+  </g>
+</svg><div class="tag">Proposta de serviço<br>Confidencial</div></div>
+
+  <p class="kick">Tsuria para Cook Brasil</p>
+  <h1>Validação técnica, protótipo fiel e planejamento</h1>
+  <p class="sub">Automação de entrada de notas fiscais no TOTVS RM</p>
+
+  <div class="meta">
+    <div><span>Para</span><b>Cook Brasil</b></div>
+    <div><span>De</span><b>Tsuria</b></div>
+    <div><span>Data</span><b>08/12/2026</b></div>
+    <div><span>Investimento</span><b>R$ 8.667,00</b></div>
+  </div>
+
+  <h2>Onde estamos</h2>
+  <p>Hoje a Cook Brasil lança à mão, no Contas a Pagar do TOTVS RM, de <b>100 a 150 notas fiscais por dia</b>, com cerca de 2 minutos por nota. Já desenhamos como isso pode funcionar de forma automatizada: um aplicativo para quem recebe a carga na unidade, uma aplicação web para o fiscal conferir e aprovar, e o fluxo completo da nota, da emissão ao pagamento.</p>
+  <p>O que ainda não sabemos é <b>quanto desse desenho o TOTVS RM permite fazer por API</b>. O levantamento técnico reúne o que precisa ser confirmado:</p>
+  <div class="nums">
+    <div><b>76</b><span>perguntas para a TOTVS, em 10 temas</span></div>
+    <div class="dk"><b>21</b><span>bloqueantes: sem resposta, o desenho não se sustenta</span></div>
+    <div><b>3</b><span>chamadas ao RM que sustentam tudo: ler, gravar e conferir</span></div>
+  </div>
+  <p>Começar o desenvolvimento antes dessas respostas é apostar prazo e dinheiro em funcionalidades que podem não ser possíveis. Esta proposta resolve essa incerteza primeiro.</p>
+
+  <h2>O que propomos</h2>
+  <p>Três etapas, nesta ordem. Cada uma usa o resultado da anterior: só entra no protótipo o que foi validado, e só entra no plano o que está no protótipo.</p>
+
+  <div class="steps">
+    <section class="step">
+      <span class="n">1</span>
+      <div>
+        <h3>Validação técnica com a TOTVS</h3>
+        <p class="goal">Fazer o levantamento junto com a TOTVS e testar se os endpoints da API atendem aos requisitos.</p>
+        <p class="lbl">O que fazemos</p>
+        <ul>
+          <li>Conduzir a reunião técnica com a TOTVS ou o parceiro do RM, começando pelas 21 perguntas bloqueantes.</li>
+          <li>Testar em homologação as chamadas que sustentam o desenho: consultar cadastros, gravar a nota com o título e uma parcela por boleto, e ler de volta o que foi gravado.</li>
+          <li>Fazer uma prova de conceito com uma nota real, a NF 9.675, e comparar com o lançamento manual.</li>
+          <li>Repetir nos casos de borda: nota com dois boletos, nota duplicada, recusa parcial e gravação na virada do mês.</li>
+        </ul>
+        <div class="out"><b>Entrega</b>Relatório de viabilidade item a item: atende, atende em parte (com o plano B) ou não atende, com a recomendação do caminho de integração.</div>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="n">2</span>
+      <div>
+        <h3>Protótipo fiel</h3>
+        <p class="goal">Criar um protótipo fiel, mais próximo da aplicação real, considerando só os pontos validados.</p>
+        <p class="lbl">O que fazemos</p>
+        <ul>
+          <li>Refazer o aplicativo da unidade e a aplicação web do fiscal a partir do relatório da etapa 1.</li>
+          <li>Usar os campos, as regras e as mensagens do RM como eles são de fato.</li>
+          <li>Telas que dependiam de um item não atendido passam a mostrar o plano B ou saem do protótipo.</li>
+          <li>Revisar o protótipo com o fiscal e com a equipe da unidade.</li>
+        </ul>
+        <div class="out"><b>Entrega</b>Protótipo navegável do app e da web, fiel ao que o RM permite, validado com quem vai usar.</div>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="n">3</span>
+      <div>
+        <h3>Planejamento do projeto</h3>
+        <p class="goal">Planejar o projeto contemplando todas as funcionalidades do protótipo.</p>
+        <p class="lbl">O que fazemos</p>
+        <ul>
+          <li>Organizar todas as funcionalidades em escopo: primeira versão e fase 2.</li>
+          <li>Desenhar a arquitetura da integração com o RM.</li>
+          <li>Montar o backlog com critérios de aceite, o cronograma e a estimativa de esforço e de investimento do desenvolvimento.</li>
+          <li>Mapear riscos, dependências e decisões que ficam com a Cook Brasil.</li>
+        </ul>
+        <div class="out"><b>Entrega</b>Plano do projeto pronto para a decisão e a contratação do desenvolvimento.</div>
+      </div>
+    </section>
+  </div>
+
+  <h2>O que a Cook Brasil ganha</h2>
+  <div class="cols">
+    <div class="box"><h3>Decisão com base em teste</h3><p style="margin:0">Sabe o que o RM permite porque foi testado em homologação, e não por suposição.</p></div>
+    <div class="box"><h3>Sem retrabalho</h3><p style="margin:0">O protótipo e o plano partem só do que é possível. Nada é desenhado para ser jogado fora.</p></div>
+    <div class="box"><h3>Custo e prazo previsíveis</h3><p style="margin:0">O desenvolvimento é orçado sobre um escopo validado, com riscos e dependências à vista.</p></div>
+    <div class="box"><h3>Equipe envolvida desde o início</h3><p style="margin:0">Fiscal, unidade e TI validam o protótipo antes de qualquer linha de código.</p></div>
+  </div>
+
+  <h2>Investimento e condições</h2>
+  <div class="price">
+    <div class="v"><span>Investimento total</span><strong>R$ 8.667,00</strong><p>Inclui as três etapas: validação técnica com a TOTVS, protótipo fiel e planejamento do projeto.</p></div>
+    <dl>
+      <dt>Pagamento</dt><dd>50% no aceite e 50% na entrega do planejamento.</dd>
+      <dt>Prazo</dt><dd>Cerca de 6 semanas a partir do acesso ao ambiente de homologação.</dd>
+      <dt>Validade</dt><dd>15 dias a partir de 08/12/2026.</dd>
+    </dl>
+  </div>
+
+  <table>
+    <thead><tr><th>Etapa</th><th>Prazo estimado</th><th>Depende de</th></tr></thead>
+    <tbody>
+      <tr><td class="w">1 · Validação técnica</td><td>3 semanas</td><td>Agenda da TOTVS ou do parceiro e acesso à homologação</td></tr>
+      <tr><td class="w">2 · Protótipo fiel</td><td>2 semanas</td><td>Relatório da etapa 1 e revisão com fiscal e unidade</td></tr>
+      <tr><td class="w">3 · Planejamento</td><td>1 semana</td><td>Protótipo aprovado</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Premissas e escopo</h2>
+  <div class="cols">
+    <div class="box soft">
+      <h3>O que precisamos da Cook Brasil</h3>
+      <ul>
+        <li>Contato técnico da TOTVS ou do parceiro do RM e agenda para a reunião técnica.</li>
+        <li>Acesso ao ambiente de homologação e um usuário de integração.</li>
+        <li>Participação do fiscal, da TI e do gestor financeiro nas validações.</li>
+      </ul>
+    </div>
+    <div class="box soft">
+      <h3>Fora desta proposta</h3>
+      <ul>
+        <li>Desenvolvimento e implantação da aplicação.</li>
+        <li>Licenças, horas de consultoria da TOTVS ou do parceiro e infraestrutura.</li>
+        <li>Mudanças de configuração no RM.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Próximos passos</h2>
+  <ol>
+    <li>Aceite desta proposta.</li>
+    <li>Reunião de início com a Cook Brasil para definir contatos e agenda.</li>
+    <li>Agendamento da reunião técnica com a TOTVS e liberação do acesso à homologação.</li>
+  </ol>
+
+  <div class="sign">
+    <div><span>Pela Tsuria</span><b>Jean Pierre Ribeiro</b></div>
+    <div><span>Aceite da Cook Brasil</span><b>&nbsp;</b><p class="note" style="margin:22px 0 0;border-top:1px solid var(--profundo);padding-top:6px">Nome, cargo e data</p></div>
+  </div>
+
+  <footer><span>Tsuria · Proposta de serviço</span><span>08/12/2026</span></footer>
+</main>
+</body>
+</html>

@@ -70,6 +70,14 @@ h1{margin:0;font:600 40px/1.12 var(--tit);color:var(--marinho);letter-spacing:-.
 .box{border-radius:12px;padding:14px 16px;background:var(--gelo);border:1px solid var(--nevoa);font-size:14.5px}
 .box b{color:var(--marinho)}
 .req .open{margin-top:auto}
+.prop{border-left-color:var(--marinho)}
+.prop .price{background:var(--marinho);border-radius:12px;padding:18px 20px;color:#fff}
+.prop .price span{display:block;font:500 11.5px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:#A9C7E0}
+.prop .price b{display:block;color:#fff;font:600 34px/1.1 var(--tit);margin:6px 0 4px}
+.prop .price p{margin:0;font-size:13.5px;color:#D4E3F0}
+.prop ol.big{padding-left:0;list-style:none;margin:4px 0 0;display:grid;gap:10px}
+.prop ol.big li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;margin:0;font-size:14.5px}
+.prop ol.big i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--brisa);color:#0A5E93;display:flex;align-items:center;justify-content:center;font:600 13px var(--txt)}
 .note{margin:22px 0 0;font-size:13.5px;color:var(--aco)}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:14px;border-top:1px solid var(--nevoa);font:500 11.5px/1.4 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--aco)}
 
@@ -229,6 +237,27 @@ dialog::backdrop{background:rgba(14,33,51,.55)}
     </div>
   </article>
 
+  <p class="sec">O próximo passo: proposta da Tsuria</p>
+  <article class="req prop">
+    <div>
+      <span class="num">5</span>
+      <h2>Proposta Tsuria · validação, protótipo fiel e planejamento</h2>
+      <p class="who">Proposta de serviço para a Cook Brasil · 08/12/2026</p>
+      <p class="lead">Para tirar a incerteza do caminho antes de desenvolver, a Tsuria propõe conduzir <b>três etapas em sequência</b>. Cada uma usa o resultado da anterior: só entra no protótipo o que foi validado, e só entra no plano o que está no protótipo.</p>
+      <ol class="big">
+        <li><i>1</i><span><b>Validação técnica com a TOTVS:</b> fazer o levantamento junto com a TOTVS e testar em homologação se os endpoints da API atendem aos requisitos, com uma nota real.</span></li>
+        <li><i>2</i><span><b>Protótipo fiel:</b> refazer o app e a web considerando só os pontos validados, mais próximo da aplicação real, e revisar com o fiscal e a unidade.</span></li>
+        <li><i>3</i><span><b>Planejamento do projeto:</b> todas as funcionalidades do protótipo organizadas em escopo, arquitetura, backlog, cronograma e estimativa do desenvolvimento.</span></li>
+      </ol>
+    </div>
+    <div class="side">
+      <div class="price"><span>Investimento</span><b>R$ 8.667,00</b><p>As três etapas, com entrega do relatório de viabilidade, do protótipo fiel e do plano do projeto.</p></div>
+      <div class="box"><b>Prazo.</b> Cerca de 6 semanas a partir do acesso ao ambiente de homologação.</div>
+      <div class="box"><b>Resultado.</b> Uma decisão de desenvolvimento baseada em teste, com escopo, custo e prazo previsíveis.</div>
+      <button class="open" type="button" data-open="proposta">Abrir a proposta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button>
+    </div>
+  </article>
+
   <p class="note">Dados de exemplo nas telas, exceto a NF 9.675 (Pão Mineiro), nota real do levantamento. As telas seguem a identidade visual da Cook Brasil.</p>
 
   <footer><span>Tsuria · Automação de entrada de NFs</span><span>Protótipo · dezembro de 2026</span></footer>
@@ -252,6 +281,7 @@ dialog::backdrop{background:rgba(14,33,51,.55)}
     app:  {title:'Aplicativo da unidade', sub:'Protótipo Android · toque nos botões para navegar entre as telas', src:'app-filial/Login.dc.html', mode:'phone'},
     web:  {title:'Aplicação web do fiscal', sub:'Protótipo web · use o menu lateral e os botões para navegar', src:'webapp-administrativo/WebDashboard.dc.html', mode:'web'},
     totvs:{title:'Levantamento de requisitos técnicos · TOTVS RM', sub:'Revisão de 05/11/2026 · 76 perguntas, 21 bloqueantes', src:'levantamento-totvs/'+encodeURIComponent('Levantamento de requisitos técnicos — TOTVS RM (Automação de Contas a Pagar).html'), mode:'full', restart:'Voltar ao topo'},
+    proposta:{title:'Proposta Tsuria · Cook Brasil', sub:'Validação técnica, protótipo fiel e planejamento · R$ 8.667,00', src:'proposta/proposta-tsuria-cook-brasil.html', mode:'full', restart:'Voltar ao topo'},
     fluxo:{title:'Fluxo da automação', sub:'Entrada de notas fiscais · cenário automatizado, revisão 3', src:'fluxograma/Processo_Entrada_NFs_otimizado_3.html?theme=light', mode:'full'}
   };
   var dlg=document.getElementById('viewer'), stage=document.getElementById('v-stage');
